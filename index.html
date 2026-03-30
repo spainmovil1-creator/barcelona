@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Barcelona · Una Historia de Veintidós Siglos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink:       #1C1208;
+  --parchment: #F4ECD8;
+  --cream:     #FDFAF3;
+  --gold:      #B8860B;
+  --gold-b:    #D4AF37;
+  --gold-l:    #E8CC7A;
+  --s1: #C4922A; --s1d: #7A4A00; --s1l: #F5E0B0; --s1bg: #180C00;
+  --s2: #9B4EA0; --s2d: #5A1A5E; --s2l: #F0DCF2; --s2bg: #0C040C;
+  --s3: #4A90D9; --s3d: #1A4A7A; --s3l: #DCECf8; --s3bg: #030A18;
+  --s4: #C87941; --s4d: #7A3800; --s4l: #F5DEC0; --s4bg: #100800;
+  --s5: #3DAA8A; --s5d: #0D5A40; --s5l: #C8EEE2; --s5bg: #030E0C;
+  --s6: #4A6FD4; --s6d: #1A2E7A; --s6l: #DCE4F8; --s6bg: #03050E;
+  --nav-w: 280px;
+  --page-max: 820px;
+}
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.75;
+  color: var(--ink);
+  background: #2A2520;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVIGATION SIDEBAR
+═══════════════════════════════════════════════════════ */
+#nav-toggle {
+  position: fixed; top: 16px; left: 16px; z-index: 1000;
+  background: rgba(28,18,8,0.92); border: 1px solid rgba(196,146,42,0.4);
+  color: #D4AF37; font-family: 'Cinzel', serif; font-size: 8pt;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 8px 14px; border-radius: 4px; cursor: pointer;
+  backdrop-filter: blur(8px); transition: all 0.2s;
+}
+#nav-toggle:hover { background: rgba(196,146,42,0.2); }
+
+#sidebar {
+  position: fixed; top: 0; left: calc(-1 * var(--nav-w));
+  width: var(--nav-w); height: 100vh; z-index: 900;
+  background: #0E0900; border-right: 1px solid rgba(196,146,42,0.2);
+  overflow-y: auto; transition: left 0.3s ease;
+  padding: 0 0 24px 0;
+}
+#sidebar.open { left: 0; }
+
+.nav-header {
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid rgba(196,146,42,0.2);
+  background: rgba(196,146,42,0.06);
+}
+.nav-city {
+  font-family: 'Cinzel Decorative', serif; font-size: 14pt; font-weight: 700;
+  color: var(--gold-b); letter-spacing: 0.08em;
+}
+.nav-sub { font-family: 'EB Garamond', serif; font-style: italic; font-size: 8.5pt; color: rgba(212,175,55,0.55); margin-top: 2px; }
+
+.nav-section { margin-top: 4px; }
+.nav-sec-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 18px 7px; cursor: pointer;
+  font-family: 'Cinzel', serif; font-size: 7.5pt; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.65); border-left: 3px solid transparent;
+  transition: all 0.18s; user-select: none;
+}
+.nav-sec-head:hover { background: rgba(255,255,255,0.04); }
+.nav-sec-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.nav-etapas { display: none; padding-left: 28px; }
+.nav-etapas.visible { display: block; }
+.nav-etapa {
+  display: block; padding: 4px 18px 4px 0;
+  font-family: 'EB Garamond', serif; font-size: 8pt;
+  color: rgba(255,255,255,0.38); text-decoration: none; line-height: 1.4;
+  transition: color 0.15s; border-left: 1px solid rgba(255,255,255,0.08);
+  padding-left: 10px; margin-left: -10px;
+}
+.nav-etapa:hover { color: rgba(255,255,255,0.8); }
+
+.nav-sep { height: 1px; background: rgba(196,146,42,0.1); margin: 4px 18px; }
+
+#overlay {
+  display: none; position: fixed; inset: 0; z-index: 800;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(2px);
+}
+#overlay.show { display: block; }
+
+/* ═══════════════════════════════════════════════════════
+   LAYOUT WRAPPER
+═══════════════════════════════════════════════════════ */
+#main {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   COVER
+═══════════════════════════════════════════════════════ */
+.cover {
+  position: relative; min-height: 100vh;
+  background: #04060F; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.cover-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover-content {
+  position: relative; z-index: 10; text-align: center;
+  padding: 60px 40px; max-width: 680px;
+}
+.cover-eyebrow {
+  font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: 0.38em;
+  text-transform: uppercase; color: rgba(196,146,42,0.6); margin-bottom: 20px;
+}
+.cover-city {
+  font-family: 'Cinzel Decorative', serif; font-size: clamp(48pt,10vw,72pt);
+  font-weight: 900; color: #fff; letter-spacing: 0.06em; line-height: 1.0;
+  text-shadow: 0 0 60px rgba(196,146,42,0.6), 0 0 120px rgba(196,146,42,0.3);
+  margin-bottom: 12px;
+}
+.cover-de {
+  font-family: 'Cinzel', serif; font-size: 10pt; letter-spacing: 0.3em;
+  color: var(--gold-b); text-transform: uppercase; margin-bottom: 10px;
+}
+.cover-subtitle {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 18pt;
+  color: rgba(255,255,255,0.65); margin-bottom: 28px;
+}
+.cover-rule {
+  width: 200px; height: 1px; margin: 0 auto 18px;
+  background: linear-gradient(to right, transparent, #C4922A, transparent);
+}
+.cover-dates {
+  font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: 0.28em;
+  color: rgba(196,146,42,0.45); text-transform: uppercase; margin-bottom: 40px;
+}
+.cover-tagline {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 11pt;
+  color: rgba(255,255,255,0.35); line-height: 1.7;
+}
+.cover-scroll {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: 0.28em;
+  color: rgba(196,146,42,0.4); text-transform: uppercase;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
+
+/* ═══════════════════════════════════════════════════════
+   QUOTE & PROLOGUE
+═══════════════════════════════════════════════════════ */
+.quote-block {
+  background: var(--parchment); padding: 70px 60px; text-align: center;
+  border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+}
+.q-mark {
+  font-family: 'Cinzel Decorative', serif; font-size: 80pt; color: var(--gold);
+  line-height: 0.6; display: block; margin-bottom: 18px; opacity: 0.4;
+}
+.q-text {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 15pt;
+  line-height: 1.7; color: var(--ink); max-width: 560px; margin: 0 auto 20px;
+}
+.q-rule { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 14px; opacity: 0.5; }
+.q-author {
+  font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--gold);
+}
+
+.text-section {
+  background: var(--cream); padding: 60px 60px 50px;
+  border-top: 1px solid rgba(184,134,11,0.2);
+}
+.text-section h2 {
+  font-family: 'Cinzel', serif; font-size: 11pt; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink); text-align: center; margin-bottom: 30px;
+  padding-bottom: 18px; border-bottom: 1px solid rgba(184,134,11,0.25);
+}
+.text-section p {
+  margin-bottom: 1em; text-align: justify; hyphens: auto;
+  max-width: 620px; margin-left: auto; margin-right: auto;
+}
+.dropcap::first-letter {
+  float: left; font-family: 'Cinzel Decorative', serif;
+  font-size: 60pt; font-weight: 700; line-height: 0.78;
+  margin-right: 8px; margin-top: 4px; color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════════════════
+   INDEX
+═══════════════════════════════════════════════════════ */
+.idx-block {
+  background: var(--cream); padding: 50px 60px;
+  border-top: 1px solid rgba(184,134,11,0.2);
+}
+.idx-block h2 {
+  font-family: 'Cinzel Decorative', serif; font-size: 20pt;
+  text-align: center; color: var(--ink); margin-bottom: 8px;
+}
+.idx-rule { width: 100%; height: 1px; background: var(--gold); opacity: 0.35; margin-bottom: 32px; }
+.idx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+@media(max-width:600px){ .idx-grid{grid-template-columns:1fr;} }
+.idx-sec { padding: 16px 18px; border-left: 3px solid; }
+.idx-sec-num {
+  font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: 0.28em;
+  text-transform: uppercase; margin-bottom: 2px;
+}
+.idx-sec-title {
+  font-family: 'Cinzel', serif; font-size: 10.5pt; font-weight: 700;
+  margin-bottom: 10px;
+}
+.idx-entry {
+  font-family: 'EB Garamond', serif; font-size: 9pt;
+  color: rgba(28,18,8,0.55); line-height: 1.55;
+  cursor: pointer; transition: color 0.15s;
+}
+.idx-entry:hover { color: var(--gold); }
+.idx-entry a { color: inherit; text-decoration: none; }
+
+/* ═══════════════════════════════════════════════════════
+   SECTION OPENERS
+═══════════════════════════════════════════════════════ */
+.sec-opener {
+  position: relative; min-height: 72vh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.sec-opener-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sec-opener-content {
+  position: relative; z-index: 10; text-align: center;
+  padding: 70px 50px; max-width: 640px;
+}
+.sec-num {
+  font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: 0.35em;
+  text-transform: uppercase; opacity: 0.6; margin-bottom: 14px;
+}
+.sec-name {
+  font-family: 'Cinzel Decorative', serif; font-size: clamp(22pt,4vw,30pt);
+  font-weight: 700; line-height: 1.25; margin-bottom: 10px;
+}
+.sec-dates {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 13pt;
+  opacity: 0.72; margin-bottom: 22px;
+}
+.sec-rule { width: 80px; height: 1px; margin: 0 auto 22px; opacity: 0.45; }
+.sec-desc { font-family: 'EB Garamond', serif; font-size: 11pt; line-height: 1.7; opacity: 0.82; }
+
+/* ═══════════════════════════════════════════════════════
+   ETAPA PAGES
+═══════════════════════════════════════════════════════ */
+.etapa {
+  background: var(--cream); padding: 48px 60px 50px;
+  border-top: 4px solid; position: relative; scroll-margin-top: 20px;
+}
+.eta-meta { margin-bottom: 20px; }
+.eta-num {
+  font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: 0.28em;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.eta-title {
+  font-family: 'Cinzel', serif; font-size: 20pt; font-weight: 700;
+  line-height: 1.25; letter-spacing: 0.02em; margin-bottom: 3px;
+}
+.eta-date {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 10pt; color: #888;
+}
+.eta-rule { height: 1px; margin: 16px 0 22px; opacity: 0.35; }
+
+.eta-body p {
+  margin-bottom: 1em; text-align: justify; hyphens: auto;
+  max-width: 620px;
+}
+
+.pull-q {
+  text-align: center; font-style: italic; font-size: 13.5pt; line-height: 1.6;
+  border-top: 1px solid; border-bottom: 1px solid;
+  padding: 16px 30px; margin: 22px 0;
+  font-family: 'EB Garamond', serif; max-width: 580px;
+}
+
+.highlight {
+  margin: 20px 0; padding: 14px 18px; border-left: 3px solid;
+  font-style: italic; font-size: 10.5pt; line-height: 1.65;
+  background: rgba(0,0,0,0.028);
+}
+.highlight-label {
+  font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: 0.22em;
+  text-transform: uppercase; font-style: normal; display: block;
+  margin-bottom: 6px; opacity: 0.75;
+}
+
+.eta-separator {
+  text-align: center; letter-spacing: 5px; font-size: 10pt;
+  margin: 6px 0; opacity: 0.45;
+}
+
+/* Section accent colors */
+.s1-accent { border-color: var(--s1); }
+.s1 .eta-num { color: var(--s1d); } .s1 .eta-title { color: #2E1200; }
+.s1 .eta-rule { background: var(--s1); } .s1 .highlight { border-color: var(--s1); }
+.s1 .pull-q { border-color: rgba(196,146,42,0.4); color: #4A2800; }
+.s1 .highlight-label { color: var(--s1d); } .s1 .eta-separator { color: var(--s1); }
+
+.s2-accent { border-color: var(--s2); }
+.s2 .eta-num { color: var(--s2d); } .s2 .eta-title { color: #250A25; }
+.s2 .eta-rule { background: var(--s2); } .s2 .highlight { border-color: var(--s2); }
+.s2 .pull-q { border-color: rgba(155,78,160,0.4); color: #3A0A3A; }
+.s2 .highlight-label { color: var(--s2d); } .s2 .eta-separator { color: var(--s2); }
+
+.s3-accent { border-color: var(--s3); }
+.s3 .eta-num { color: var(--s3d); } .s3 .eta-title { color: #071626; }
+.s3 .eta-rule { background: var(--s3); } .s3 .highlight { border-color: var(--s3); }
+.s3 .pull-q { border-color: rgba(74,144,217,0.4); color: #0A2848; }
+.s3 .highlight-label { color: var(--s3d); } .s3 .eta-separator { color: var(--s3); }
+
+.s4-accent { border-color: var(--s4); }
+.s4 .eta-num { color: var(--s4d); } .s4 .eta-title { color: #2A1000; }
+.s4 .eta-rule { background: var(--s4); } .s4 .highlight { border-color: var(--s4); }
+.s4 .pull-q { border-color: rgba(200,121,65,0.4); color: #3A1A00; }
+.s4 .highlight-label { color: var(--s4d); } .s4 .eta-separator { color: var(--s4); }
+
+.s5-accent { border-color: var(--s5); }
+.s5 .eta-num { color: var(--s5d); } .s5 .eta-title { color: #061A14; }
+.s5 .eta-rule { background: var(--s5); } .s5 .highlight { border-color: var(--s5); }
+.s5 .pull-q { border-color: rgba(61,170,138,0.4); color: #063020; }
+.s5 .highlight-label { color: var(--s5d); } .s5 .eta-separator { color: var(--s5); }
+
+.s6-accent { border-color: var(--s6); }
+.s6 .eta-num { color: var(--s6d); } .s6 .eta-title { color: #080E1E; }
+.s6 .eta-rule { background: var(--s6); } .s6 .highlight { border-color: var(--s6); }
+.s6 .pull-q { border-color: rgba(74,111,212,0.4); color: #0A1A3A; }
+.s6 .highlight-label { color: var(--s6d); } .s6 .eta-separator { color: var(--s6); }
+
+/* ═══════════════════════════════════════════════════════
+   EPILOGUE
+═══════════════════════════════════════════════════════ */
+.epilogue {
+  position: relative; min-height: 80vh; background: #04030A;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.epi-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.epi-content {
+  position: relative; z-index: 10; text-align: center;
+  padding: 80px 50px; max-width: 620px;
+}
+.epi-title {
+  font-family: 'Cinzel Decorative', serif; font-size: 26pt;
+  color: var(--gold-b); margin-bottom: 20px;
+}
+.epi-rule { width: 80px; height: 1px; background: var(--gold-b); opacity: 0.4; margin: 0 auto 24px; }
+.epi-body {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 12pt;
+  color: rgba(255,255,255,0.72); line-height: 1.8; margin-bottom: 30px;
+}
+.epi-body p { margin-bottom: 1em; }
+.epi-lessons { margin: 24px 0; }
+.epi-lesson {
+  font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(196,146,42,0.65);
+  margin-bottom: 10px; line-height: 1.5;
+}
+.epi-final {
+  font-family: 'EB Garamond', serif; font-style: italic; font-size: 13pt;
+  color: rgba(255,255,255,0.45); margin-top: 28px; line-height: 1.7;
+}
+.epi-author {
+  font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: 0.2em;
+  color: rgba(196,146,42,0.45); margin-top: 8px; font-style: normal;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+.site-footer {
+  background: #0A0800; padding: 30px 40px; text-align: center;
+  border-top: 1px solid rgba(196,146,42,0.15);
+}
+.site-footer p {
+  font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: 0.2em;
+  color: rgba(196,146,42,0.35); text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════════════════════ */
+#backtop {
+  position: fixed; bottom: 24px; right: 24px; z-index: 500;
+  background: rgba(28,18,8,0.88); border: 1px solid rgba(196,146,42,0.35);
+  color: var(--gold-b); font-family: 'Cinzel', serif; font-size: 7.5pt;
+  letter-spacing: 0.15em; padding: 8px 14px; border-radius: 4px;
+  cursor: pointer; opacity: 0; transition: opacity 0.3s;
+  backdrop-filter: blur(8px); text-transform: uppercase;
+}
+#backtop.vis { opacity: 1; }
+
+/* ═══════════════════════════════════════════════════════
+   SECTION DIVIDERS (between sec-opener and etapas)
+═══════════════════════════════════════════════════════ */
+.section-block { }
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media (max-width: 700px) {
+  .text-section, .idx-block, .quote-block { padding: 40px 28px; }
+  .etapa { padding: 36px 28px 40px; }
+  .sec-opener-content, .epi-content { padding: 50px 28px; }
+  .cover-content { padding: 50px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV TOGGLE ─── -->
+<button id="nav-toggle" onclick="toggleNav()">☰ &nbsp;Índice</button>
+<div id="overlay" onclick="closeNav()"></div>
+
+<!-- ─── SIDEBAR ─── -->
+<nav id="sidebar">
+  <div class="nav-header">
+    <div class="nav-city">BARCELONA</div>
+    <div class="nav-sub">Historia · XXII Siglos</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="goTo('cover')">
+      <div class="nav-sec-dot" style="background:#D4AF37;"></div>Portada
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="toggleSec('s1-nav','s1-opener')">
+      <div class="nav-sec-dot" style="background:#C4922A;"></div>I · Fundación Romana
+    </div>
+    <div id="s1-nav" class="nav-etapas">
+      <a class="nav-etapa" href="#eta1">Etapa 1 · El Escenario de la Ambición</a>
+      <a class="nav-etapa" href="#eta2">Etapa 2 · El Silencio Administrativo</a>
+      <a class="nav-etapa" href="#eta3">Etapa 3 · La Fundación de Barcino</a>
+      <a class="nav-etapa" href="#eta4">Etapa 4 · La Jerarquía Social</a>
+      <a class="nav-etapa" href="#eta5">Etapa 5 · El Mármol y los Mosaicos</a>
+      <a class="nav-etapa" href="#eta6">Etapa 6 · La Gran Muralla</a>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="toggleSec('s2-nav','s2-opener')">
+      <div class="nav-sec-dot" style="background:#9B4EA0;"></div>II · La Ciudad de los Bárbaros
+    </div>
+    <div id="s2-nav" class="nav-etapas">
+      <a class="nav-etapa" href="#eta7">Etapa 7 · Ataúlfo y Gala Placidia</a>
+      <a class="nav-etapa" href="#eta8">Etapa 8 · El Foedus de Valia</a>
+      <a class="nav-etapa" href="#eta9">Etapa 9 · Barcelona, Sede Real</a>
+      <a class="nav-etapa" href="#eta10">Etapa 10 · La Economía Visigoda</a>
+      <a class="nav-etapa" href="#eta11">Etapa 11 · La Revolución de Hermenegildo</a>
+      <a class="nav-etapa" href="#eta12">Etapa 12 · La Conversión de Recaredo</a>
+      <a class="nav-etapa" href="#eta13">Etapa 13 · Barshiluna</a>
+      <a class="nav-etapa" href="#eta14">Etapa 14 · El Gran Asedio Carolingio</a>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="toggleSec('s3-nav','s3-opener')">
+      <div class="nav-sec-dot" style="background:#4A90D9;"></div>III · El Imperio Mediterráneo
+    </div>
+    <div id="s3-nav" class="nav-etapas">
+      <a class="nav-etapa" href="#eta15">Etapa 15 · El Primer Conde: Berá</a>
+      <a class="nav-etapa" href="#eta16">Etapa 16 · Los Condes Francos y el Caos</a>
+      <a class="nav-etapa" href="#eta17">Etapa 17 · Wifredo el Velloso</a>
+      <a class="nav-etapa" href="#eta18">Etapa 18 · Almanzor y las Cenizas</a>
+      <a class="nav-etapa" href="#eta19">Etapa 19 · La Reconstrucción</a>
+      <a class="nav-etapa" href="#eta20">Etapa 20 · La Potencia Marítima</a>
+      <a class="nav-etapa" href="#eta21">Etapa 21 · El Consell de Cent</a>
+      <a class="nav-etapa" href="#eta22">Etapa 22 · El Siglo de Oro Gótico</a>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="toggleSec('s4-nav','s4-opener')">
+      <div class="nav-sec-dot" style="background:#C87941;"></div>IV · Crisis y Esplendor
+    </div>
+    <div id="s4-nav" class="nav-etapas">
+      <a class="nav-etapa" href="#eta23">Etapa 23 · La Guerra Civil Catalana</a>
+      <a class="nav-etapa" href="#eta24">Etapa 24 · Colón en Barcelona</a>
+      <a class="nav-etapa" href="#eta25">Etapa 25 · La Amenaza del Mediterráneo</a>
+      <a class="nav-etapa" href="#eta26">Etapa 26 · El Corpus de Sangre</a>
+      <a class="nav-etapa" href="#eta27">Etapa 27 · La Caída de 1714</a>
+      <a class="nav-etapa" href="#eta28">Etapa 28 · La Fábrica de España</a>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="toggleSec('s5-nav','s5-opener')">
+      <div class="nav-sec-dot" style="background:#3DAA8A;"></div>V · Revolución e Industria
+    </div>
+    <div id="s5-nav" class="nav-etapas">
+      <a class="nav-etapa" href="#eta29">Etapa 29 · Napoleón en Barcelona</a>
+      <a class="nav-etapa" href="#eta30">Etapa 30 · ¡Abajo las Murallas!</a>
+      <a class="nav-etapa" href="#eta31">Etapa 31 · El Modernismo</a>
+      <a class="nav-etapa" href="#eta32">Etapa 32 · La Sagrada Família</a>
+      <a class="nav-etapa" href="#eta33">Etapa 33 · La Rosa de Fuego</a>
+      <a class="nav-etapa" href="#eta34">Etapa 34 · La Exposición de 1929</a>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="toggleSec('s6-nav','s6-opener')">
+      <div class="nav-sec-dot" style="background:#4A6FD4;"></div>VI · El Siglo XX Global
+    </div>
+    <div id="s6-nav" class="nav-etapas">
+      <a class="nav-etapa" href="#eta35">Etapa 35 · La Segunda República</a>
+      <a class="nav-etapa" href="#eta36">Etapa 36 · La Revolución de Julio</a>
+      <a class="nav-etapa" href="#eta37">Etapa 37 · Los Hechos de Mayo</a>
+      <a class="nav-etapa" href="#eta38">Etapa 38 · Los Bombardeos de 1938</a>
+      <a class="nav-etapa" href="#eta39">Etapa 39 · La Retirada</a>
+      <a class="nav-etapa" href="#eta40">Etapa 40 · Los Años del Hambre</a>
+      <a class="nav-etapa" href="#eta41">Etapa 41 · La Huelga de Tranvías</a>
+      <a class="nav-etapa" href="#eta42">Etapa 42 · Del Franquismo a las Olimpiadas</a>
+    </div>
+  </div>
+
+  <div class="nav-sep"></div>
+  <div class="nav-section">
+    <div class="nav-sec-head" onclick="goTo('epilogue')">
+      <div class="nav-sec-dot" style="background:#D4AF37;"></div>Epílogo
+    </div>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<div id="main">
+
+<!-- COVER -->
+<section class="cover" id="cover">
+  <svg class="cover-svg" viewBox="0 0 820 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="cvS" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#04060F"/><stop offset="38%" stop-color="#0C0825"/>
+        <stop offset="70%" stop-color="#4A0E1A"/><stop offset="100%" stop-color="#7A1F0A"/>
+      </linearGradient>
+      <linearGradient id="cvSea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0D1E3A"/><stop offset="100%" stop-color="#050C1A"/>
+      </linearGradient>
+    </defs>
+    <rect width="820" height="700" fill="url(#cvS)"/>
+    <g fill="white" opacity="0.55">
+      <circle cx="60" cy="40" r="1.2"/><circle cx="150" cy="80" r="1.6"/><circle cx="240" cy="30" r="1"/>
+      <circle cx="340" cy="65" r="1.2"/><circle cx="430" cy="20" r="1.6"/><circle cx="520" cy="55" r="1"/>
+      <circle cx="610" cy="35" r="1.6"/><circle cx="700" cy="75" r="1.2"/><circle cx="790" cy="25" r="1"/>
+      <circle cx="100" cy="145" r="1"/><circle cx="200" cy="120" r="1.6"/><circle cx="310" cy="160" r="1.2"/>
+      <circle cx="420" cy="130" r="1"/><circle cx="530" cy="150" r="1.6"/><circle cx="640" cy="115" r="1"/>
+      <circle cx="750" cy="145" r="1.6"/><circle cx="85" cy="220" r="1.2"/><circle cx="210" cy="200" r="1"/>
+      <circle cx="360" cy="240" r="1.6"/><circle cx="490" cy="210" r="1"/><circle cx="620" cy="195" r="1.2"/>
+      <circle cx="760" cy="225" r="1"/><circle cx="170" cy="280" r="1.6"/><circle cx="450" cy="265" r="1"/>
+    </g>
+    <circle cx="680" cy="110" r="48" fill="#E8C87A" opacity="0.06"/>
+    <circle cx="680" cy="110" r="26" fill="#F4DCAA" opacity="0.12"/>
+    <rect x="0" y="530" width="820" height="170" fill="url(#cvSea)"/>
+    <g stroke="#C4922A" stroke-width="0.6" opacity="0.2">
+      <path d="M0,548 Q205,542 410,548 Q615,554 820,548"/>
+      <path d="M0,574 Q260,568 520,574 Q680,578 820,574"/>
+      <path d="M0,600 Q310,594 620,600 Q720,603 820,600"/>
+    </g>
+    <path d="M0,490 Q80,370 165,390 Q255,412 330,372 Q395,344 465,330 Q530,318 600,335 Q680,355 760,390 Q795,408 820,422 L820,530 L0,530 Z" fill="#06030E" opacity="0.62"/>
+    <g fill="#080618">
+      <rect x="0" y="460" width="28" height="70"/><rect x="33" y="444" width="22" height="86"/>
+      <rect x="60" y="452" width="20" height="78"/><rect x="85" y="434" width="24" height="96"/>
+      <rect x="115" y="422" width="18" height="108"/><rect x="138" y="440" width="22" height="90"/>
+      <rect x="165" y="448" width="20" height="82"/>
+      <polygon points="330,530 338,447 340,414 342,382 344,350 346,315 348,283 350,258 352,237 354,216 355,198 354,183 351,194 349,212 347,232 345,254 343,279 341,308 339,340 338,372 337,405 336,437 336,463 336,490 336,530"/>
+      <polygon points="365,530 372,458 374,424 376,390 378,353 380,320 382,292 383,265 384,246 383,230 381,240 379,258 377,280 375,305 373,333 371,362 370,392 369,418 368,445 368,468 368,530"/>
+      <polygon points="387,530 393,464 395,428 397,392 399,356 401,318 403,286 404,258 405,232 405,210 404,194 402,203 400,220 398,242 396,267 394,296 392,327 390,360 389,390 389,420 389,450 389,530"/>
+      <polygon points="410,530 416,462 418,426 420,390 422,354 424,318 426,286 427,258 428,232 428,210 427,194 425,182 424,172 423,167 422,172 421,182 420,196 419,214 418,236 418,262 417,291 416,324 415,360 414,392 414,424 414,458 414,530"/>
+      <polygon points="435,530 440,463 442,427 444,391 446,355 448,319 450,287 451,260 452,234 452,212 451,196 449,206 447,224 445,246 443,271 441,300 439,332 438,364 437,394 437,424 437,456 437,530"/>
+      <polygon points="457,530 462,462 464,425 466,388 468,351 470,314 472,282 473,254 474,228 474,206 473,190 471,200 469,218 467,240 465,265 463,294 461,326 460,360 459,390 459,422 459,454 459,530"/>
+    </g>
+    <g fill="#070515">
+      <rect x="535" y="444" width="22" height="86"/><rect x="562" y="428" width="24" height="102"/>
+      <rect x="592" y="438" width="20" height="92"/><rect x="617" y="452" width="22" height="78"/>
+      <rect x="645" y="434" width="24" height="96"/><rect x="676" y="444" width="18" height="86"/>
+      <rect x="699" y="428" width="22" height="102"/><rect x="727" y="448" width="20" height="82"/>
+      <rect x="752" y="434" width="24" height="96"/><rect x="782" y="456" width="22" height="74"/>
+    </g>
+    <ellipse cx="410" cy="530" rx="340" ry="48" fill="#C4922A" opacity="0.13"/>
+  </svg>
+  <div class="cover-content">
+    <div class="cover-eyebrow">· Historia de una ciudad eterna ·</div>
+    <div class="cover-city">BARCELONA</div>
+    <div class="cover-de">· Una Historia de Veintidós Siglos ·</div>
+    <div class="cover-subtitle">De Aldea Íbera a Ciudad Global</div>
+    <div class="cover-rule"></div>
+    <div class="cover-dates">c. 237 a.C. &nbsp;—&nbsp; Siglo XXI d.C.</div>
+    <div class="cover-tagline">«Barcelona es una ciudad que se inventa a sí misma<br>cada cincuenta años.» — Manuel Vázquez Montalbán</div>
+  </div>
+  <div class="cover-scroll">↓ &nbsp; Desplazar</div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-block">
+  <span class="q-mark">"</span>
+  <div class="q-text">Barcelona no es solo un lugar; es una forma de entender la resistencia, la estética y la ambición. Es burguesa y es revolucionaria; es mediterránea y es europea; es vieja piedra y es fibra óptica.</div>
+  <div class="q-rule"></div>
+  <div class="q-author">Paráfrasis del relato histórico barcelonés</div>
+</section>
+
+<!-- PROLOGUE -->
+<section class="text-section">
+  <h2>Prólogo</h2>
+  <p class="dropcap">Hay ciudades que son, simplemente, escenarios de la historia. Y hay ciudades que son la historia misma: actores, no telones de fondo. Barcelona pertenece a esta segunda categoría. Desde que un agrimensor romano clavó su vara en el Mons Taber hace más de dos mil años, cada generación ha encontrado en ella el mismo dilema urgente: destruir o construir. Y Barcelona, casi siempre, ha elegido las dos cosas a la vez.</p>
+  <p>Este libro no es una enciclopedia ni una guía turística. Es el relato de las decisiones que hicieron a esta ciudad: la decisión de Catón de derribar los poblados íberos y empujar a sus habitantes al llano; la de Augusto de fundar una colonia de veteranos donde hoy late el Barrio Gótico; la de los decuriones romanos de profanar sus propias tumbas para levantar la muralla de las 76 torres; la de Borrell II de no fechar ya los documentos por los años del rey franco; la de los cargadores del puerto de llevar piedras sobre sus espaldas para construir Santa María del Mar; la de toda una ciudad de salir a caminar bajo la lluvia para humillar una subida de veinte céntimos.</p>
+  <p>El hilo conductor no es el poder —aunque el poder esté siempre presente—, sino la decisión humana frente a la adversidad. Barcelona ha sido sucesivamente colonia romana, plaza visigoda, emirato islámico, condado soberano, capital de un imperio mediterráneo, ciudad sitiada, fábrica del mundo, capital de una revolución, ciudad bombardeada, ciudad de posguerra y ciudad olímpica. En cada transformación hay un momento preciso en que alguien tuvo que elegir.</p>
+  <p>El libro se organiza en seis secciones cronológicas, cada una con sus propias etapas y su propio color narrativo. Lo que no cambia, de la primera página a la última, es la certeza de que esta ciudad —más que ninguna otra— ha decidido siempre existir.</p>
+</section>
+
+<!-- INDEX -->
+<section class="idx-block">
+  <h2>Índice</h2>
+  <div class="idx-rule"></div>
+  <div class="idx-grid">
+    <div class="idx-sec" style="border-color:var(--s1);background:rgba(196,146,42,0.04);">
+      <div class="idx-sec-num" style="color:var(--s1);">Sección I</div>
+      <div class="idx-sec-title" style="color:var(--s1d);">Fundación Romana</div>
+      <div class="idx-entry"><a href="#eta1">Etapa 1 · El Escenario de la Ambición</a></div>
+      <div class="idx-entry"><a href="#eta2">Etapa 2 · El Silencio Administrativo</a></div>
+      <div class="idx-entry"><a href="#eta3">Etapa 3 · La Fundación de Barcino</a></div>
+      <div class="idx-entry"><a href="#eta4">Etapa 4 · La Jerarquía Social</a></div>
+      <div class="idx-entry"><a href="#eta5">Etapa 5 · El Mármol y los Mosaicos</a></div>
+      <div class="idx-entry"><a href="#eta6">Etapa 6 · La Gran Muralla</a></div>
+    </div>
+    <div class="idx-sec" style="border-color:var(--s2);background:rgba(155,78,160,0.04);">
+      <div class="idx-sec-num" style="color:var(--s2);">Sección II</div>
+      <div class="idx-sec-title" style="color:var(--s2d);">La Ciudad de los Bárbaros</div>
+      <div class="idx-entry"><a href="#eta7">Etapa 7 · Ataúlfo y Gala Placidia</a></div>
+      <div class="idx-entry"><a href="#eta8">Etapa 8 · El Foedus de Valia</a></div>
+      <div class="idx-entry"><a href="#eta9">Etapa 9 · Barcelona, Sede Real</a></div>
+      <div class="idx-entry"><a href="#eta10">Etapa 10 · La Economía Visigoda</a></div>
+      <div class="idx-entry"><a href="#eta11">Etapa 11 · La Revolución de Hermenegildo</a></div>
+      <div class="idx-entry"><a href="#eta12">Etapa 12 · La Conversión de Recaredo</a></div>
+      <div class="idx-entry"><a href="#eta13">Etapa 13 · Barshiluna · Bajo el Islam</a></div>
+      <div class="idx-entry"><a href="#eta14">Etapa 14 · El Gran Asedio Carolingio</a></div>
+    </div>
+    <div class="idx-sec" style="border-color:var(--s3);background:rgba(74,144,217,0.04);">
+      <div class="idx-sec-num" style="color:var(--s3);">Sección III</div>
+      <div class="idx-sec-title" style="color:var(--s3d);">El Imperio Mediterráneo</div>
+      <div class="idx-entry"><a href="#eta15">Etapa 15 · El Primer Conde: Berá</a></div>
+      <div class="idx-entry"><a href="#eta16">Etapa 16 · Los Condes Francos y el Caos</a></div>
+      <div class="idx-entry"><a href="#eta17">Etapa 17 · Wifredo el Velloso</a></div>
+      <div class="idx-entry"><a href="#eta18">Etapa 18 · Almanzor y las Cenizas</a></div>
+      <div class="idx-entry"><a href="#eta19">Etapa 19 · La Reconstrucción</a></div>
+      <div class="idx-entry"><a href="#eta20">Etapa 20 · La Potencia Marítima</a></div>
+      <div class="idx-entry"><a href="#eta21">Etapa 21 · El Consell de Cent</a></div>
+      <div class="idx-entry"><a href="#eta22">Etapa 22 · El Siglo de Oro Gótico</a></div>
+    </div>
+    <div class="idx-sec" style="border-color:var(--s4);background:rgba(200,121,65,0.04);">
+      <div class="idx-sec-num" style="color:var(--s4);">Sección IV</div>
+      <div class="idx-sec-title" style="color:var(--s4d);">Crisis y Esplendor</div>
+      <div class="idx-entry"><a href="#eta23">Etapa 23 · La Guerra Civil Catalana</a></div>
+      <div class="idx-entry"><a href="#eta24">Etapa 24 · Colón en Barcelona</a></div>
+      <div class="idx-entry"><a href="#eta25">Etapa 25 · La Amenaza del Mediterráneo</a></div>
+      <div class="idx-entry"><a href="#eta26">Etapa 26 · El Corpus de Sangre</a></div>
+      <div class="idx-entry"><a href="#eta27">Etapa 27 · La Caída de 1714</a></div>
+      <div class="idx-entry"><a href="#eta28">Etapa 28 · La Fábrica de España</a></div>
+    </div>
+    <div class="idx-sec" style="border-color:var(--s5);background:rgba(61,170,138,0.04);">
+      <div class="idx-sec-num" style="color:var(--s5);">Sección V</div>
+      <div class="idx-sec-title" style="color:var(--s5d);">Revolución e Industria</div>
+      <div class="idx-entry"><a href="#eta29">Etapa 29 · Napoleón en Barcelona</a></div>
+      <div class="idx-entry"><a href="#eta30">Etapa 30 · ¡Abajo las Murallas!</a></div>
+      <div class="idx-entry"><a href="#eta31">Etapa 31 · El Modernismo</a></div>
+      <div class="idx-entry"><a href="#eta32">Etapa 32 · La Sagrada Família</a></div>
+      <div class="idx-entry"><a href="#eta33">Etapa 33 · La Rosa de Fuego</a></div>
+      <div class="idx-entry"><a href="#eta34">Etapa 34 · La Exposición de 1929</a></div>
+    </div>
+    <div class="idx-sec" style="border-color:var(--s6);background:rgba(74,111,212,0.04);">
+      <div class="idx-sec-num" style="color:var(--s6);">Sección VI</div>
+      <div class="idx-sec-title" style="color:var(--s6d);">El Siglo XX y la Ciudad Global</div>
+      <div class="idx-entry"><a href="#eta35">Etapa 35 · La Segunda República</a></div>
+      <div class="idx-entry"><a href="#eta36">Etapa 36 · La Revolución de Julio</a></div>
+      <div class="idx-entry"><a href="#eta37">Etapa 37 · Los Hechos de Mayo</a></div>
+      <div class="idx-entry"><a href="#eta38">Etapa 38 · Los Bombardeos de 1938</a></div>
+      <div class="idx-entry"><a href="#eta39">Etapa 39 · La Retirada</a></div>
+      <div class="idx-entry"><a href="#eta40">Etapa 40 · Los Años del Hambre</a></div>
+      <div class="idx-entry"><a href="#eta41">Etapa 41 · La Huelga de Tranvías</a></div>
+      <div class="idx-entry"><a href="#eta42">Etapa 42 · Del Franquismo a las Olimpiadas</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECCIÓN I ═══════════════════════════════════ -->
+<section class="sec-opener" id="s1-opener" style="background:var(--s1bg);">
+  <svg class="sec-opener-svg" viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#180A00"/><stop offset="100%" stop-color="#2E1400"/></linearGradient></defs>
+    <rect width="820" height="520" fill="url(#r1)"/>
+    <g transform="translate(120,30)" opacity="0.3" fill="#C4922A">
+      <path d="M-55,0 Q-44,-24 0,-30 Q44,-24 55,0 Z"/><path d="M-48,0 L48,0 L42,8 L-42,8 Z"/>
+      <rect x="-24" y="8" width="48" height="360"/><rect x="-30" y="368" width="60" height="11"/><rect x="-36" y="379" width="72" height="9"/>
+      <g stroke="#C4922A" stroke-width="0.6" fill="none" opacity="0.45">
+        <line x1="-19" y1="8" x2="-19" y2="368"/><line x1="-11" y1="8" x2="-11" y2="368"/>
+        <line x1="-3" y1="8" x2="-3" y2="368"/><line x1="5" y1="8" x2="5" y2="368"/>
+        <line x1="13" y1="8" x2="13" y2="368"/><line x1="21" y1="8" x2="21" y2="368"/>
+      </g>
+    </g>
+    <g transform="translate(700,30)" opacity="0.3" fill="#C4922A">
+      <path d="M-55,0 Q-44,-24 0,-30 Q44,-24 55,0 Z"/><path d="M-48,0 L48,0 L42,8 L-42,8 Z"/>
+      <rect x="-24" y="8" width="48" height="360"/><rect x="-30" y="368" width="60" height="11"/><rect x="-36" y="379" width="72" height="9"/>
+    </g>
+    <g transform="translate(410,260)" fill="#C4922A" opacity="0.13">
+      <ellipse cx="0" cy="0" rx="15" ry="18"/><path d="M-15,0 Q-58,-24 -80,-13 Q-58,-6 -35,6 Q-58,13 -70,30 Q-47,18 -18,12 Z"/>
+      <path d="M15,0 Q58,-24 80,-13 Q58,-6 35,6 Q58,13 70,30 Q47,18 18,12 Z"/>
+      <path d="M0,13 L-6,46 L0,40 L6,46 Z"/><path d="M0,-15 Q-10,-30 0,-36 Q10,-30 0,-15"/>
+    </g>
+    <rect x="0" y="0" width="820" height="3" fill="#C4922A" opacity="0.4"/>
+    <rect x="0" y="517" width="820" height="3" fill="#C4922A" opacity="0.4"/>
+  </svg>
+  <div class="sec-opener-content">
+    <div class="sec-num" style="color:rgba(244,236,216,0.6);">Sección I</div>
+    <div class="sec-name" style="color:var(--s1);">Fundación Romana</div>
+    <div class="sec-dates" style="color:rgba(244,236,216,0.7);">c. 237 a.C. – 310 d.C.</div>
+    <div class="sec-rule" style="background:var(--s1);"></div>
+    <div class="sec-desc" style="color:rgba(244,236,216,0.82);">Del llano pantanoso de los layetanos a la colonia más defendida de la Tarraconensis: cómo Roma eligió este rincón del Mediterráneo y lo transformó en una joya de mármol, mosaicos y murallas de cuatro metros de grosor.</div>
+  </div>
+</section>
+
+<div class="section-block">
+<article class="etapa s1-accent s1" id="eta1">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 1</div>
+    <h2 class="eta-title">El Escenario de la Ambición</h2>
+    <div class="eta-date">c. 237 – 195 a.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p class="dropcap">En el siglo III a.C., el llano barcelonés era un mosaico de aldeas layetanas cuando Cartago, herida por la Primera Guerra Púnica, volvió sus ojos hacia Iberia. Amílcar Barca avanzó hacia el norte del Ebro en el 237 a.C., y los jefes de las alturas de Montjuïc debieron elegir: el pacto o el fuego. Eligieron el comercio.</p><p>Cuando Cneo Cornelio Escipión desembarcó en Emporion en el 218 a.C. para cortar las líneas de Aníbal, el llano se convirtió en zona de guerra. Quien se negaba a suministrar grano veía sus campos en cenizas. El destino de la ciudad se forjaba por la lógica implacable de dos imperios en colisión, no por vocación de sus habitantes.</p><p>Marco Porcio Catón el Censor llegó en el 195 a.C. con una decisión firme: desmantelar el poder indígena. Ordenó derribar las murallas de los asentamientos en las alturas y forzar a sus habitantes a bajar al llano abierto, donde pudieran ser vigilados. Un general romano había dado, sin saberlo, el primer empujón hacia la ciudad que hoy conocemos.</p>
+    <div class="highlight"><span class="highlight-label">La decisión clave</span>Fue Catón quien rompió la estructura social íbera, obligando a los habitantes a abandonar las alturas defensivas. Este es el primer paso «forzoso» hacia la urbanización del valle barcelonés.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s1-accent s1" id="eta2">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 2</div>
+    <h2 class="eta-title">El Silencio Administrativo</h2>
+    <div class="eta-date">195 a.C. – 15 a.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Durante casi dos siglos, el lugar donde hoy se alza el Barrio Gótico fue poco más que un cruce de caminos. Los gobernadores romanos preferían Tarraco como capital provincial y Baetulo (Badalona) como puerto activo. El llano barcelonés, pantanoso en su frente litoral, no seducía a la administración imperial.</p><p>Quienes sí vieron su potencial fueron los mercaderes italianos. Descubrieron que el microclima del llano era idéntico al de la Campania natal: soleado, templado y fértil. Discretamente, sin mandato oficial, comenzaron a plantar cepas de <em>Vitis vinifera</em>.</p><p>Las excavaciones de la calle Avinyó han desenterrado lagares, <em>dolia</em> para el vino y fragmentos de ánforas de exportación. Antes de ser ciudad, antes de ser colonia, antes incluso de tener nombre, Barcelona fue una inmensa finca vinícola. Su primer aroma no era de incienso ni de conquista, sino de mosto fermentando bajo el sol del Mediterráneo.</p>
+    <div class="highlight"><span class="highlight-label">El rastro del dinero</span>Los primeros barceloneses de facto no fueron soldados ni magistrados, sino mercaderes que olían el negocio. Antes que la ciudad, hubo una bodega.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s1-accent s1" id="eta3">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 3</div>
+    <h2 class="eta-title">La Fundación de Barcino</h2>
+    <div class="eta-date">c. 15 – 10 a.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#C4922A44;color:#1a0e06;">«Barcino nació como una operación inmobiliaria de Estado. No fue un acto de amor, sino de pragmatismo imperial.»</div>
+    <p class="dropcap">Tras las Guerras Cántabras, Augusto debía recompensar a miles de veteranos de las legiones X Gemina y IV Macedónica. La solución fue romana y práctica: crear colonias planificadas a lo largo de la Vía Augusta. Barcino no nació por amor al lugar; nació como una operación inmobiliaria de Estado.</p><p>Un <em>agrimensor</em> eligió el Mons Taber —una colina de apenas 15 metros— por su drenaje perfecto hacia el mar. Realizó el ritual del <em>sulcus primigenius</em>: un arado tirado por un buey y una vaca blancos delimitó el perímetro sagrado. A cada veterano se asignó una parcela de tierra y un solar urbano para su <em>domus</em>.</p><p>Los Duunviros tomaron de inmediato la primera gran decisión presupuestaria: construir el acueducto que traería agua desde el Besòs. El magistrado Caius Coelius pagó de su propio bolsillo parte de las puertas de la ciudad. En una sociedad sin redes sociales, la inmortalidad se compraba con mármol y una inscripción bien visible.</p>
+    <div class="highlight"><span class="highlight-label">La vida cotidiana</span>Barcino en sus primeros 20 años fue una inmensa obra. Sin cocinas domésticas, los ciudadanos compraban comida caliente en los thermopolia de las esquinas del Cardo y el Decumano. La vida era pública, ruidosa y muy jerarquizada.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s1-accent s1" id="eta4">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 4</div>
+    <h2 class="eta-title">La Jerarquía Social de Barcino</h2>
+    <div class="eta-date">Siglo I d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>En la Barcino del siglo I, la posición social no era una opinión: era un estatuto jurídico visible. Tu ropa, tu asiento en el teatro y el lugar de tu tumba los decidía tu rango. La ciudad se dividía en tres bloques: el <em>Ordo Decurionum</em>, los libertos enriquecidos y la masa de plebeyos y esclavos.</p><p>El <em>Ordo</em> era el senado local de los «100 hombres buenos». Para entrar necesitabas 100.000 sestercios de patrimonio. No cobraban por su cargo; <em>pagaban</em> por él, regalando espectáculos de gladiadores o banquetes públicos. La inmortalidad se compraba con mármol: «Fulano, de la familia Pedania, pagó este arco de su propio bolsillo —<em>Sua Pecunia</em>».</p><p>Los libertos eran el grupo más dinámico. Impedidos por ley de ser magistrados, Augusto inventó para ellos el culto imperial: los <em>Seviri Augustales</em> eran el motor económico de la ciudad, dueños de tabernas, talleres y flotas de transporte de vino. Los antepasados espirituales de la burguesía catalana.</p>
+    <div class="highlight"><span class="highlight-label">La anécdota trágica del año 61 d.C.</span>Lucius Pedanius Secundus, prefecto de Roma con raíces barcelonesas, fue asesinado por un esclavo. La ley exigía ejecutar a sus 400 esclavos domésticos. El pueblo rodeó el Senado para impedirlo. Fue inútil. Las familias de Barcino no eran provincianos de segunda: actuaban en el corazón del Imperio.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s1-accent s1" id="eta5">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 5</div>
+    <h2 class="eta-title">El Mármol y los Mosaicos</h2>
+    <div class="eta-date">Siglo II d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Bajo Trajano y Adriano, las familias enriquecidas con el vino ya no cabían en las modestas casas de la fundación. Compraron la casa del vecino, demolieron el huerto trasero y levantaron el <em>peristilo</em> —patio porticado con columnas— y los primeros <em>balnea</em> privados: termas en casa, el máximo símbolo de poder.</p><p>En las <em>villae suburbanas</em>, la Villa de la Sagrera mostraba el sistema con claridad: <em>pars urbana</em> con mosaicos y <em>hypocaustum</em> (calefacción por suelo radiante) para los señores; <em>pars rustica</em> donde los esclavos pisaban la uva en los lagares. Lujo y explotación, espalda con espalda.</p><p>La decisión arquitectónica más curiosa fue la de la muerte. Por ley romana era ilícito enterrar dentro de la ciudad. La élite construyó entonces una <em>Vía Sepulcral</em> —hoy Plaza de la Villa de Madrid— con monumentos que hoy nos revelan sus nombres y afectos: «A mi esposa queridísima», «A mi liberto fiel».</p>
+    <div class="highlight"><span class="highlight-label">La segunda muralla del agua</span>La ampliación del acueducto fue la mayor obra del siglo II: calcular una pendiente de milímetros por metro desde las fuentes de Montcada, a 11 km. Las arcadas que hoy vemos integradas en la Plaza de la Catedral son el rastro de ese esfuerzo de ingeniería.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s1-accent s1" id="eta6">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 6</div>
+    <h2 class="eta-title">La Gran Muralla</h2>
+    <div class="eta-date">c. 270 – 310 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#C4922A44;color:#1a0e06;">«Las 76 torres cambiaron para siempre la psicología de los barceloneses. La ciudad se volvió introvertida, fuerte y desconfiada.»</div>
+    <p class="dropcap">Hacia el 260, francos y alamanes cruzaron el Rin y penetraron en Hispania. Barcino, protegida solo por una muralla decorativa augustea, sufrió un trauma psicológico brutal. El Imperio ya no era seguro, y la ciudad lo sabía con certeza.</p><p>La decisión técnica fue desesperada: sin tiempo para traer piedra nueva, se autorizó desmantelar monumentos, teatros y los propios cementerios. Hoy, en las bases de la muralla de la Plaza Nueva, pueden verse pedestales de estatuas, lápidas con inscripciones y bloques de mármol de templos, usados como relleno. Profanar tumbas era una afrenta religiosa colosal. Pero era eso o morir a manos de los bárbaros.</p><p>El resultado fue la muralla más potente de la <em>Tarraconensis</em>: entre 3,5 y 4 metros de grosor, 9 de altura y 76 torres de vigilancia tan próximas que no había punto ciego. Un arquero desde una torre cubría la base de la siguiente. Esta «coraza de piedra» protegería a Barcelona durante más de <strong>mil años</strong>.</p>
+    <div class="highlight"><span class="highlight-label">El efecto secundario</span>La fortaleza era tan imponente que empezó a atraer a la aristocracia de ciudades menos seguras. Una muralla construida por miedo se convirtió en el mayor activo inmobiliario de la ciudad.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+</div>
+
+<!-- ═══════════════════════════════════ SECCIÓN II ═══════════════════════════════════ -->
+<section class="sec-opener" id="s2-opener" style="background:var(--s2bg);">
+  <svg class="sec-opener-svg" viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="v2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0C040C"/><stop offset="100%" stop-color="#1A0A1A"/></linearGradient></defs>
+    <rect width="820" height="520" fill="url(#v2)"/>
+    <g stroke="#7A3E7E" stroke-width="1.8" fill="none" opacity="0.2">
+      <path d="M55,0 Q110,55 55,110 Q0,165 55,220 Q110,275 55,330 Q0,385 55,440"/>
+      <path d="M120,0 Q175,55 120,110 Q65,165 120,220 Q175,275 120,330"/>
+      <path d="M700,0 Q645,55 700,110 Q755,165 700,220 Q645,275 700,330"/>
+      <path d="M765,0 Q710,55 765,110 Q820,165 765,220 Q710,275 765,330"/>
+    </g>
+    <g transform="translate(410,260)" fill="none">
+      <circle cx="0" cy="0" r="155" stroke="#9B4EA0" stroke-width="2.2" opacity="0.18"/>
+      <rect x="-95" y="-17" width="190" height="34" fill="#6A2E6E" opacity="0.26" rx="4"/>
+      <rect x="-17" y="-95" width="34" height="190" fill="#6A2E6E" opacity="0.26" rx="4"/>
+      <path d="M-95,-17 Q-132,-24 -146,0 Q-132,24 -95,17 Z" fill="#7E3A82" opacity="0.3"/>
+      <path d="M95,-17 Q132,-24 146,0 Q132,24 95,17 Z" fill="#7E3A82" opacity="0.3"/>
+      <path d="M-17,-95 Q-24,-132 0,-146 Q24,-132 17,-95 Z" fill="#7E3A82" opacity="0.3"/>
+      <path d="M-17,95 Q-24,132 0,146 Q24,132 17,95 Z" fill="#7E3A82" opacity="0.3"/>
+      <circle cx="0" cy="0" r="26" fill="#9B4EA0" opacity="0.2"/>
+      <circle cx="-100" cy="-100" r="17" stroke="#9B4EA0" stroke-width="1.5" fill="#6A2E6E" opacity="0.2"/>
+      <circle cx="100" cy="-100" r="17" stroke="#9B4EA0" stroke-width="1.5" fill="#6A2E6E" opacity="0.2"/>
+      <circle cx="-100" cy="100" r="17" stroke="#9B4EA0" stroke-width="1.5" fill="#6A2E6E" opacity="0.2"/>
+      <circle cx="100" cy="100" r="17" stroke="#9B4EA0" stroke-width="1.5" fill="#6A2E6E" opacity="0.2"/>
+    </g>
+    <rect x="0" y="0" width="820" height="3" fill="#9B4EA0" opacity="0.4"/>
+    <rect x="0" y="517" width="820" height="3" fill="#9B4EA0" opacity="0.4"/>
+  </svg>
+  <div class="sec-opener-content">
+    <div class="sec-num" style="color:rgba(240,232,240,0.6);">Sección II</div>
+    <div class="sec-name" style="color:#BF80C4;">La Ciudad de los Bárbaros</div>
+    <div class="sec-dates" style="color:rgba(240,232,240,0.7);">415 – 801 d.C.</div>
+    <div class="sec-rule" style="background:var(--s2);"></div>
+    <div class="sec-desc" style="color:rgba(240,232,240,0.82);">Visigodos, árabes y carolingios: tres siglos de identidades en pugna. La ciudad que acogió el sueño de una nueva Roma, se convirtió en Barshiluna islámica y abrió sus puertas al hijo de Carlomagno bajo el frío de la Pascua del año 801.</div>
+  </div>
+</section>
+<div class="section-block"><article class="etapa s2-accent s2" id="eta7">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 7</div>
+    <h2 class="eta-title">Ataúlfo y Gala Placidia</h2>
+    <div class="eta-date">415 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#9B4EA044;color:#1a0e06;">«El sueño de Ataúlfo era renovar el Imperio, no destruirlo. Barcino fue el escenario de esa ambición y de su derrumbe.»</div>
+    <p class="dropcap">En enero del 415, los visigodos de Ataúlfo cruzaron los Pirineos y eligieron la ciudad mejor amurallada del noreste: Barcino. No los imaginemos como hordas salvajes; eran un pueblo profundamente romanizado, que vestía seda, hablaba latín y portaba la espada con la eficacia que el viejo Imperio había perdido.</p><p>Con Ataúlfo llegó Gala Placidia, hija del emperador Teodosio. No era una rehén cualquiera: era la pieza más valiosa del ajedrez político europeo. Su matrimonio con Ataúlfo fue un escándalo para la vieja Roma y una jugada maestra del godo. Al llegar a Barcino, declaró que quería que «Gothia» fuera sustituida por «Romania». Su sueño era renovar el Imperio, no destruirlo.</p><p>En Barcino nació su hijo, llamado Teodosio, el niño de la esperanza. Murió a las pocas semanas. Fue enterrado en un ataúd de plata, y durante siglos los arqueólogos han buscado ese «niño de plata» que se convirtió en leyenda de los archivos barceloneses.</p>
+    <div class="highlight"><span class="highlight-label">El magnicidio en las caballerizas</span>En el verano del 415, mientras Ataúlfo inspeccionaba sus caballos, Dubio le hundió la espada. El rey murió pidiendo que devolvieran a Gala Placidia a los romanos. Su última decisión fue diplomática.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s2-accent s2" id="eta8">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 8</div>
+    <h2 class="eta-title">El Foedus y la Hospitalitas</h2>
+    <div class="eta-date">415 – 418 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Tras el efímero Sigérico —que obligó a Gala Placidia a caminar descalza ante su caballo y fue ejecutado por sus propios hombres en siete días—, llegó Valia con un realismo político implacable.</p><p>Barcelona en el 416 era segura pero hambrienta. El bloqueo naval de Constancio impedía el grano africano. Valia firmó un <em>foedus</em>: Gala Placidia regresó a su hermano el Emperador; los visigodos recibieron el estatus de «federados» y 600.000 <em>modii</em> de trigo. Barcelona exhaló al ver llegar los barcos del grano.</p><p>El alojamiento se resolvió mediante la <em>Hospitalitas</em>: los propietarios hispanorromanos cedían dos tercios de sus tierras al «huésped» godo y conservaban un tercio. Los godos preferían bosques y pastos —ideales para la caza—; los romanos se quedaban con los viñedos. Esta partición marcó el paisaje del llano durante generaciones.</p>
+    <div class="highlight"><span class="highlight-label">Dos leyes bajo un mismo techo</span>Dentro de las murallas coexistían hispanorromanos bajo el Derecho Romano y fe católica, y visigodos con sus leyes germánicas y el arrianismo. Era fascinante y políticamente explosivo a partes iguales.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s2-accent s2" id="eta9">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 9</div>
+    <h2 class="eta-title">Barcelona, Sede Real Visigoda</h2>
+    <div class="eta-date">Siglo VI d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Tras la derrota de Vouillé (507) frente a los francos, los visigodos fueron empujados al sur de los Pirineos. Barcelona, con sus 76 torres intactas, se convirtió en <em>Sedes Regia</em> por pura supervivencia.</p><p>El rey Amalarico se casó con Clotilde, hija del franco Clodoveo. Siendo él arriano y ella católica, los abusos religiosos fueron constantes. Las crónicas de Gregorio de Tours cuentan que Clotilde envió a sus hermanos un pañuelo manchado con su propia sangre como prueba de los maltratos. Amalarico huyó a Barcelona y fue asesinado en el foro por sus propios soldados.</p><p>Teudis, el general ostrogodo que emergió del caos, comprendió que Barcelona necesitaba integración, no dominio. Aunque arriano, convocó el Concilio de Barcelona del 540, donde siete obispos legislaron sobre la vida cotidiana. En el 541, cuando los francos sitiaron Zaragoza, esperó pacientemente tras las murallas y derrotó al enemigo al paso por los Pirineos.</p>
+    <div class="highlight"><span class="highlight-label">El asesinato perdonado</span>Teudis fue apuñalado por un hombre que fingía estar loco. Mientras agonizaba, prohibió ejecutar a su asesino, afirmando que su muerte era castigo divino por un crimen pasado. Esta mezcla de violencia germánica y misticismo cristiano define la Barcelona del siglo VI.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s2-accent s2" id="eta10">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 10</div>
+    <h2 class="eta-title">La Economía Visigoda</h2>
+    <div class="eta-date">Siglo VI d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>La Barcelona visigoda mantuvo un pulso económico firme gracias a su condición de capital y puerto. Mientras otras ciudades del interior se hundían en la autarquía, Barcelona seguía mirando al Mediterráneo.</p><p>Los grandes protagonistas del comercio eran los <em>negotiatores</em> orientales —sirios, griegos y judíos— que las lápidas de la época registran con nombres foráneos. Traían sedas, especias y papiros desde Bizancio. Los reyes visigodos los protegían con pragmatismo: la corte necesitaba artículos de lujo para distinguirse de la plebe. La ceca local acuñó el <em>triens</em> visigodo —tercera parte de un sueldo de oro— para los grandes pagos estatales.</p><p>En la periferia, la dieta del barcelonés se «germanizó»: el vino de exportación cedió ante el cereal de subsistencia. El consumo de carne de cerdo y caza aumentó. Los bosques recuperaron terreno frente a los viñedos. El <em>teloneum</em> —impuesto cobrado en la Porta de Regomir sobre cada ánfora de aceite o fardo de tela— financiaba el mantenimiento del palacio y la muralla.</p>
+    <div class="highlight"><span class="highlight-label">El giro económico</span>Barcelona no se hundió con el Imperio. Simplemente cambió de eje económico: dejó de mirar a Roma y Toledo para orientarse hacia Kairuán y Bizancio. La ciudad que había exportado vino ahora importaba seda y papiro.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s2-accent s2" id="eta11">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 11</div>
+    <h2 class="eta-title">La Revolución de Hermenegildo</h2>
+    <div class="eta-date">c. 580 – 585 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>La gran crisis del siglo VI no fue una invasión externa: fue una guerra civil dinástica con detonante doméstico. Leovigildo envió a su hijo Hermenegildo a gobernar la Bética, y lo casó con la franca Ingundis, católica ferviente. Su madrastra Gosvinta, arriana fanática, la agarró por el pelo y ordenó sumergirla a la fuerza en una piscina bautismal. Hermenegildo se convirtió al catolicismo y declaró su independencia.</p><p>Barcelona jugó un papel de silencioso «tapón» contra los francos. Mientras Leovigildo sitiaba Sevilla, la ciudad debía impedir que la familia de Ingundis cruzara los Pirineos con refuerzos. Las torres fueron puestas en alerta máxima. La ciudad se mantuvo fiel al viejo rey.</p><p>La rebelión fracasó. En la Pascua del 585, Hermenegildo se negó a recibir la comunión de manos de un obispo arriano. Un jefe militar lo asesinó en su celda. Su hermano Recaredo había aprendido la lección: el arrianismo era un lujo que el reino no podía permitirse.</p>
+    <div class="highlight"><span class="highlight-label">El silencio de la ciudad</span>La población de Barcelona era mayoritariamente católica y veía en Hermenegildo a un mártir. Pero la guarnición militar era goda y arriana. Eran años de rezos en voz baja y lealtades divididas.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s2-accent s2" id="eta12">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 12</div>
+    <h2 class="eta-title">La Conversión de Recaredo</h2>
+    <div class="eta-date">589 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#9B4EA044;color:#1a0e06;">«La vieja muralla ya no separaba a dos pueblos. Protegía a una sociedad nueva que apenas empezaba a conocerse.»</div>
+    <p class="dropcap">La decisión de Recaredo en el 589 fue una de las maniobras políticas más audaces de la historia de España. A los diez meses de subir al trono, se convirtió secretamente al catolicismo. La prueba de fuego fue el III Concilio de Toledo, donde la conversión se hizo pública ante toda la nobleza goda.</p><p>En Barcelona, el obispo arriano Ugnas tuvo que elegir entre el exilio y la abjuración. Eligió arrodillarse. Fue uno de los ocho obispos arrianos que renunciaron públicamente a su «herejía» en Toledo. A su regreso no fue destituido, sino integrado en la jerarquía católica: una decisión pragmática que evitó la guerra civil en la ciudad.</p><p>La conversión tuvo una consecuencia social más profunda que cualquier reforma legal: desbloqueó los matrimonios mixtos. Las grandes familias hispanorromanas y godas del llano comenzaron a mezclarse. Cientos de nobles godos tuvieron que pasar por el Baptisterio de Barcelona para ser ungidos con aceite sagrado. Para un guerrero godo, arrodillarse ante un obispo hispanorromano era una humillación política necesaria para mantener sus tierras.</p>
+    <div class="highlight"><span class="highlight-label">Una ciudad, un altar</span>La vieja muralla dejó de separar a dos pueblos para proteger a una sociedad nueva. Barcelona entraba en el siglo VII como una ciudad plenamente integrada.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s2-accent s2" id="eta13">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 13</div>
+    <h2 class="eta-title">Barshiluna — Bajo el Islam</h2>
+    <div class="eta-date">713 – 801 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>El 711, el Estado visigodo se desmoronó tras Guadalete. En menos de dos años, los jinetes de Musa ibn Nusair alcanzaron el noreste peninsular. En el 713, el general se plantó ante las 76 torres. Comprendió que un asedio sería costoso y ofreció un <em>sulh</em>: vida, iglesias y propiedades a cambio de impuestos.</p><p>El obispo y los <em>comes</em> locales miraron hacia Toledo y no vieron ayuda. Miraron sus campos y sus villas y decidieron que era mejor pagar tributo que verlos en llamas. Barcelona abrió sus puertas sin combate. Los estratos arqueológicos de este año no muestran destrucción violenta. La ciudad pasó a llamarse <strong>Barshiluna</strong>.</p><p>Durante 90 años fue frontera del Califato. Una mezquita se instaló en la antigua catedral visigoda. Los mozárabes siguieron viviendo en sus barrios bajo supervisión del funcionario islámico. Y Barcelona se convirtió en la <em>Al-Tagr al-Ala</em> —Frontera Superior—: base de las aceifas de saqueo contra el reino de los francos.</p>
+    <div class="highlight"><span class="highlight-label">El giro económico</span>Las excavaciones de la calle de la Fruita muestran cerámica califal. Barcelona dejó de mirar a Roma y Toledo para orientarse hacia Kairuán y Córdoba. No se hundió; simplemente giró su eje de gravedad.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s2-accent s2" id="eta14">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 14</div>
+    <h2 class="eta-title">El Gran Asedio Carolingio</h2>
+    <div class="eta-date">800 – 801 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#9B4EA044;color:#1a0e06;">«Siete meses de hambre, piedra contra madera. Cuando las puertas se abrieron, una era había terminado y otra comenzaba.»</div>
+    <p>A finales del siglo VIII, Carlomagno necesitaba una zona de seguridad al sur de los Pirineos. Su hijo Luis el Piadoso, rey de Aquitania, recibió la misión con sus mejores condes. El valí Sadun al-Ruayni confió en las 76 torres —aún formidables 500 años después de su construcción— y decidió resistir.</p><p>Luis no era impulsivo: trazó una línea de circunvalación con murallas de madera y fosos, y dejó que el hambre trabajara. El cerco duró siete meses. Sadun intentó escapar de noche para pedir auxilio a Córdoba; fue capturado y enviado encadenado a Aquisgrán. Su sucesor Hamur continuó la resistencia mientras los barceloneses consumían primero los caballos, luego los perros.</p><p>El Sábado Santo del 801, las élites mozárabes abrieron las puertas. Luis esperó al Lunes de Pascua. Entró a caballo por la Puerta de la Plaza Nueva. Su primera decisión: ir a la mezquita —antigua catedral— y ordenar su reconversión inmediata. En un solo día se limpió, se bendijo y se celebró misa. Barcelona volvía a ser cristiana, ahora bajo la órbita de los francos.</p>
+    <div class="highlight"><span class="highlight-label">El asedio más largo</span>Siete meses de hambre, piedra contra madera. Cuando las puertas se abrieron, una era había terminado y otra comenzaba.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article></div>
+
+<!-- ═══════════════════════════════════ SECCIÓN III ═══════════════════════════════════ -->
+<section class="sec-opener" id="s3-opener" style="background:var(--s3bg);">
+  <svg class="sec-opener-svg" viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#030A18"/><stop offset="100%" stop-color="#061428"/></linearGradient></defs>
+    <rect width="820" height="520" fill="url(#m3)"/>
+    <g transform="translate(410,280)" fill="none">
+      <path d="M-210,220 L-210,-120 Q-210,-295 0,-318 Q210,-295 210,-120 L210,220" stroke="#4A90D9" stroke-width="2.8" opacity="0.2"/>
+      <path d="M-175,220 L-175,-100 Q-175,-260 0,-280 Q175,-260 175,-100 L175,220" stroke="#4A90D9" stroke-width="1.1" opacity="0.13"/>
+      <circle cx="0" cy="-225" r="65" stroke="#4A90D9" stroke-width="1.6" opacity="0.18"/>
+      <circle cx="-70" cy="-180" r="34" stroke="#4A90D9" stroke-width="1" opacity="0.14"/>
+      <circle cx="70" cy="-180" r="34" stroke="#4A90D9" stroke-width="1" opacity="0.14"/>
+      <circle cx="0" cy="-247" r="22" stroke="#4A90D9" stroke-width="1" opacity="0.18"/>
+      <circle cx="-21" cy="-210" r="22" stroke="#4A90D9" stroke-width="1" opacity="0.18"/>
+      <circle cx="21" cy="-210" r="22" stroke="#4A90D9" stroke-width="1" opacity="0.18"/>
+    </g>
+    <g transform="translate(175,400)" fill="#4A90D9" opacity="0.13">
+      <path d="M0,55 Q55,44 120,48 Q152,51 170,55 L162,66 Q115,72 60,69 Q18,66 0,55 Z"/>
+      <path d="M85,-5 L90,48 L80,48 Z"/><path d="M90,7 Q118,16 122,40 L90,31 Z"/><path d="M80,7 Q52,16 48,40 L80,31 Z"/>
+    </g>
+    <g transform="translate(570,330)" opacity="0.22">
+      <rect x="0" y="0" width="150" height="102" fill="#DAA520" opacity="0.22" rx="2"/>
+      <rect x="0" y="14" width="150" height="15" fill="#8B0000" opacity="0.45"/>
+      <rect x="0" y="43" width="150" height="15" fill="#8B0000" opacity="0.45"/>
+      <rect x="0" y="72" width="150" height="15" fill="#8B0000" opacity="0.45"/>
+      <rect x="0" y="0" width="150" height="102" fill="none" stroke="#DAA520" stroke-width="1.6" rx="2"/>
+    </g>
+    <rect x="0" y="0" width="820" height="3" fill="#4A90D9" opacity="0.4"/>
+    <rect x="0" y="517" width="820" height="3" fill="#4A90D9" opacity="0.4"/>
+  </svg>
+  <div class="sec-opener-content">
+    <div class="sec-num" style="color:rgba(232,240,248,0.6);">Sección III</div>
+    <div class="sec-name" style="color:#7AB8F5;">El Imperio Mediterráneo</div>
+    <div class="sec-dates" style="color:rgba(232,240,248,0.7);">Siglos IX – XIV</div>
+    <div class="sec-rule" style="background:var(--s3);"></div>
+    <div class="sec-desc" style="color:rgba(232,240,248,0.82);">Wifredo el Velloso, Almanzor, el Consell de Cent y Santa María del Mar: el camino de Barcelona desde condado carolingio hasta potencia que dominaba desde Atenas hasta las Baleares, con el Mediterráneo como su gran lago particular.</div>
+  </div>
+</section>
+<div class="section-block"><article class="etapa s3-accent s3" id="eta15">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 15</div>
+    <h2 class="eta-title">El Primer Conde: Berá</h2>
+    <div class="eta-date">801 – 820 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Tras la conquista, Luis el Piadoso eligió a Berá —hijo del conde Guillermo de Tolosa y de madre goda— como primer gobernador. Su «sangre mixta» era perfecta para gobernar una ciudad donde la mayoría seguía rigiéndose por las leyes visigodas.</p><p>Berá tomó una decisión que le granjeó enemigos poderosos: la distensión con el Islam. Firmó treguas con Córdoba (812, 815) y dio tiempo a Barcelona para recuperar su pulso económico. En la corte franca, la facción belicista susurró que era un traidor. Gaucelmo de Rosellón, que quería seguir conquistando hacia el sur, se convirtió en su enemigo declarado.</p><p>El conflicto estalló en la Dieta de Aquisgrán del 820: un lugarteniente de Gaucelmo acusó a Berá de traición. La tradición germánica decretó un duelo judicial a caballo. Berá perdió. La derrota era señal inequívoca de que Dios no estaba de su lado. Fue desterrado a Rouen, donde moriría años después. Barcelona perdió a su primer gobernante «autóctono».</p>
+    <div class="highlight"><span class="highlight-label">Los Hispani</span>Bajo Berá, Barcelona se llenó de refugiados cristianos que huían del dominio islámico. Se les otorgaron tierras mediante el sistema de Aprisio: cultivar a cambio de no pagar impuestos y empuñar las armas cuando fuera necesario. Así nacieron muchos de los barrios actuales.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s3-accent s3" id="eta16">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 16</div>
+    <h2 class="eta-title">Los Condes Francos y el Caos</h2>
+    <div class="eta-date">820 – 878 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Tras la caída de Berá, casi 60 años de inestabilidad. Los condes enviados desde Francia veían Barcelona como trampolín político o destino peligroso, no como hogar. Bernardo de Septimania —al que se atribuía un affaire con la emperatriz Judith— usó la ciudad como moneda de cambio en las guerras civiles carolingias. Fue ejecutado por traición en el 844.</p><p>El noble godo Aissó, que no aceptó al nuevo gobernador, se alió con Córdoba y asedió la ciudad. No pudo tomar las murallas, pero arrasó todo el llano. Las últimas villas romanas del entorno quedaron destruidas. El golpe final llegó en el 852: tropas musulmanas saquearon la ciudad y llevaron a miles de barceloneses esclavizados a Córdoba.</p><p>En este vacío de poder, la Iglesia dio un paso al frente. Se gestaron las primeras asambleas de «Paz y Tregua»: nadie podía ejercer violencia en un radio de 30 pasos alrededor de una iglesia. Barcelona empezaba a organizarse desde abajo ante la inoperancia de los condes extranjeros.</p>
+    <div class="highlight"><span class="highlight-label">La Paz de Dios embrionaria</span>En pleno desorden, los campesinos vivían aterrorizados. Las asambleas de paz y tregua, organizadas en torno a las iglesias, fueron el primer germen de organización social que no dependía del poder militar.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s3-accent s3" id="eta17">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 17</div>
+    <h2 class="eta-title">Wifredo el Velloso</h2>
+    <div class="eta-date">878 – 897 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A90D944;color:#1a0e06;">«Con una cláusula de herencia y sin discursos, Wifredo fundó una dinastía y cambió el mapa de Europa.»</div>
+    <p class="dropcap">En el 878, el rey Luis el Tartamudo nombró a Wifredo —Guifré el Pilós—, noble de estirpe local, como conde de Barcelona y Gerona. A diferencia de todos sus predecesores, tomó una decisión que cambiaría la historia: vivir y morir en la tierra que gobernaba.</p><p>Antes de morir, en el 897, decidió que sus hijos heredarían los condados sin esperar el nombramiento formal del rey franco. El cargo de Conde dejó de ser un oficio público revocable para convertirse en bien familiar hereditario. Sin discursos, sin guerras, solo con una cláusula de herencia, Wifredo fundó una dinastía.</p><p>La leyenda de las «Cuatro Barras» es un anacronismo del siglo XVI: la heráldica no existía en el siglo IX. La realidad fue más prosaica y más heroica: Wifredo murió en combate el 11 de agosto del 897, herido por una lanza musulmana. Su muerte lo convirtió en el «Pare de la Pàtria» y su nombre en un mito fundacional.</p>
+    <div class="highlight"><span class="highlight-label">Sant Pau del Camp</span>Wifredo fundó el monasterio de Sant Pau del Camp fuera de las murallas. Si el conde construía extramuros, significaba que el territorio empezaba a ser seguro. Barcelona respiraba por primera vez más allá de las 76 torres.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s3-accent s3" id="eta18">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 18</div>
+    <h2 class="eta-title">Almanzor y las Cenizas</h2>
+    <div class="eta-date">985 d.C.</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A90D944;color:#1a0e06;">«El abandono de Francia fue el certificado de nacimiento de la soberanía catalana.»</div>
+    <p>El 1 de julio del 985 es la fecha más negra de la Barcelona medieval. Almanzor —al-Mansur, «el Victorioso»— basaba su legitimidad en la guerra continua contra los reinos del norte. Tras arrasar Zamora y León, puso sus ojos en la «joya del noreste».</p><p>El conde Borrell II salió a enfrentarlo en campo abierto, en la zona del Besòs. La caballería cordobesa lo despedazó. Borrell huyó en barco dejando la ciudad a su suerte. El 6 de julio, las tropas califales abrieron brecha en la muralla romana que había resistido 700 años. La orden de Almanzor fue de una crueldad calculada: saqueo sistemático, incendio de todos los edificios públicos, captura de toda la población superviviente para ser vendida como esclava en Córdoba.</p><p>Se quemaron los archivos de la catedral y el palacio condal. Por eso, gran parte de la historia barcelonesa anterior al siglo X es tan difícil de reconstruir: Almanzor borró la memoria documental de la ciudad.</p>
+    <div class="highlight"><span class="highlight-label">La ruptura con Francia</span>Borrell envió peticiones de ayuda al rey franco Hugo Capeto. La respuesta fue el silencio. Borrell dejó de fechar los documentos por los años del reinado franco. En el 988, de facto, nació la soberanía de Cataluña.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s3-accent s3" id="eta19">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 19</div>
+    <h2 class="eta-title">La Reconstrucción</h2>
+    <div class="eta-date">Siglo XI</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Ramón Borrell heredó en el 986 una ciudad que era, literalmente, un esqueleto de piedra ahumada. La decisión de no abandonar las ruinas y reconstruir sobre las mismas cenizas marcó para siempre el carácter resiliente de la Barcelona medieval.</p><p>Para financiar la reconstrucción, en el 1010 lanzó una gran expedición contra el Califato de Córdoba, ya en plena guerra civil. El botín fue espectacular: Barcelona se inundó de oro andalusí con el que se pagaron jornales de miles de canteros y carpinteros. Es posiblemente la única ciudad europea de la época reconstruida con el tesoro de sus propios invasores.</p><p>El trauma del incendio dictó las nuevas normas: bóvedas de piedra en lugar de techumbres de madera. Junto al conde Ramón Berenguer I y su esposa Almodis de la Marca, se recopilaron los primeros <em>Usatges de Barcelona</em>: leyes prácticas que establecieron la «Paz del Mercado» —penas dobles por cualquier violencia comercial—.</p>
+    <div class="highlight"><span class="highlight-label">La condesa Ermesenda</span>Gobernó como viuda, tutora y regente durante décadas. Utilizó su fortuna para financiar la Iglesia y estabilizar la moneda. Fue ella quien mantuvo la reconstrucción en marcha cuando el entusiasmo decaía y los nobles se enzarzaban en disputas feudales.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s3-accent s3" id="eta20">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 20</div>
+    <h2 class="eta-title">La Potencia Marítima</h2>
+    <div class="eta-date">Siglo XII</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A90D944;color:#1a0e06;">«La comanda fue el primer instrumento del capitalismo mediterráneo: un inversor ponía el dinero, un marinero ponía su vida.»</div>
+    <p>A principios del siglo XII, los piratas almorávides desde las Baleares hacían imposible el comercio. Ramón Berenguer III tomó la decisión más ambiciosa de su siglo: aliarse con la República de Pisa en el 1114 para una cruzada antipirata. Conquistaron temporalmente Mallorca e Ibiza. Lo importante no fue la ocupación sino el mensaje: Barcelona tenía flota propia.</p><p>En el barrio de la Vilanova del Mar nacía entretanto una nueva clase social: los <em>probi homines</em>, mercaderes que sabían leer, contar y navegar. Inventaron la <em>comanda</em>: un inversor ponía el dinero y un navegante ponía su vida; los beneficios se repartían según el riesgo. Barcelona exportaba vino, aceite y telas e importaba especias, telas de lujo y esclavos.</p><p>La decisión política más astuta fue el matrimonio de Ramón Berenguer IV con Petronila de Aragón en 1137. Barcelona obtuvo la fuerza militar aragonesa; Aragón obtuvo una salida al mar y una burguesía dinámica. La ciudad se convirtió en la «Nueva Tiro» del Mediterráneo occidental.</p>
+    <div class="highlight"><span class="highlight-label">El Consulado del Mar</span>El primer código de derecho internacional marítimo del mundo nació en Barcelona. Si un capitán abandonaba su nave en tormenta sin causa justificada, perdía todos sus bienes. La palabra de un mercader barcelonés era la moneda más valiosa del Mediterráneo.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s3-accent s3" id="eta21">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 21</div>
+    <h2 class="eta-title">El Consell de Cent</h2>
+    <div class="eta-date">Siglo XIII</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>La conquista de Mallorca en 1229 no nació en ningún castillo aragonés, sino en una cena en Barcelona, en casa del mercader Pere Martell. Los barceloneses dijeron al rey Jaime I: «Nosotros ponemos los barcos y el dinero; tú pones el ejército». Las Atarazanas botaron más de 150 naves. Tras la victoria, Barcelona obtuvo el monopolio comercial en la isla.</p><p>Con tanto poder en manos de los ciudadanos, Jaime I tuvo que tomar una decisión histórica en 1249: permitir que Barcelona se gobernara a sí misma. Nació el <strong>Consell de Cent</strong>, con cinco Consellers ejecutivos y cien consejeros de diversos estamentos. Era una oligarquía de mérito: entraban ciudadanos honrados, mercaderes, notarios y jefes de gremios.</p><p>El Consell tenía poder para fijar precios, patrullar con su propia milicia y negociar directamente con el rey. El rey no podía dictar leyes en la ciudad sin el consentimiento de los Consellers. Era el origen del <em>pactisme</em> catalán: el poder del soberano limitado por el contrato con sus ciudadanos.</p>
+    <div class="highlight"><span class="highlight-label">La catedral gótica</span>En 1298, bajo Jaime II, se inició la gran Catedral Gótica actual: el edificio que debía reflejar la grandeza de la potencia mediterránea que Barcelona se había convertido.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s3-accent s3" id="eta22">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 22</div>
+    <h2 class="eta-title">El Siglo de Oro Gótico</h2>
+    <div class="eta-date">Siglo XIV</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A90D944;color:#1a0e06;">«Los bastaixos llevaron las piedras sobre sus espaldas, de forma gratuita. Santa María del Mar les pertenecía antes de estar terminada.»</div>
+    <p class="dropcap">Barcelona era en el siglo XIV la cabeza de una confederación que dominaba desde Atenas hasta Sicilia, Cerdeña y las Baleares. El dinero fluía no por botines de guerra, sino por una red comercial perfectamente engrasada. Era el «Siglo de Oro»: poder, belleza y orgullo civil en su máxima expresión.</p><p>Los mercaderes y estibadores del barrio de la Ribera tomaron en 1329 una decisión sin precedentes: construir su propia iglesia. <strong>Santa María del Mar</strong> se levantó en 54 años. Los <em>bastaixos</em> —cargadores del puerto— llevaron las piedras desde las canteras de Montjuïc sobre sus propias espaldas, de forma gratuita, como acto de orgullo de clase. En su portada, dos figuras de bronce los recuerdan eternamente.</p><p>En mayo de 1348 la peste bubónica entró por el puerto. En menos de un año murió entre el 30 y el 50% de la población. A diferencia de otras ciudades que se desmoronaron, el Consell de Cent siguió funcionando: dictó leyes de emergencia para enterrar a los muertos y mantener el suministro. El esplendor se tiñó de luto, pero la institución sobrevivió.</p>
+    <div class="highlight"><span class="highlight-label">Las Drassanes (Atarazanas)</span>Pedro el Ceremonioso construyó las grandes naves góticas que hoy son el Museo Marítimo. Una «fábrica» de galeras en serie: Barcelona podía botar una flota entera en meses e imponer su ley en el Mediterráneo.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article></div>
+
+<!-- ═══════════════════════════════════ SECCIÓN IV ═══════════════════════════════════ -->
+<section class="sec-opener" id="s4-opener" style="background:var(--s4bg);">
+  <svg class="sec-opener-svg" viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#100800"/><stop offset="100%" stop-color="#1E1000"/></linearGradient></defs>
+    <rect width="820" height="520" fill="url(#r4)"/>
+    <g transform="translate(410,260)" fill="none" stroke="#C87941" opacity="0.17">
+      <path d="M0,-210 L62,-146 L166,-135 L104,-63 L135,41 L31,20 L0,135 L-31,20 L-135,41 L-104,-63 L-166,-135 L-62,-146 Z" stroke-width="2.2"/>
+      <path d="M0,-177 L52,-124 L135,-115 L88,-52 L115,32 L26,15 L0,115 L-26,15 L-115,32 L-88,-52 L-135,-115 L-52,-124 Z" stroke-width="1.1" opacity="0.55"/>
+      <circle cx="0" cy="0" r="62" stroke-width="1.6"/>
+      <rect x="-6" y="-78" width="12" height="22" fill="#C87941" opacity="0.2" rx="2"/>
+      <rect x="-6" y="56" width="12" height="22" fill="#C87941" opacity="0.2" rx="2"/>
+      <rect x="-78" y="-6" width="22" height="12" fill="#C87941" opacity="0.2" rx="2"/>
+      <rect x="56" y="-6" width="22" height="12" fill="#C87941" opacity="0.2" rx="2"/>
+    </g>
+    <g transform="translate(615,330)" fill="#C87941" opacity="0.15">
+      <path d="M0,60 Q36,48 88,53 Q112,56 130,60 L122,73 Q88,78 44,74 Q13,71 0,60 Z"/>
+      <path d="M65,-7 L70,53 L60,53 Z"/><path d="M70,5 Q100,13 104,37 L70,28 Z"/>
+      <path d="M60,5 Q30,13 26,37 L60,28 Z"/><path d="M65,-7 Q78,-25 95,-20 Q82,-7 65,-3 Z"/>
+    </g>
+    <rect x="0" y="0" width="820" height="3" fill="#C87941" opacity="0.4"/>
+    <rect x="0" y="517" width="820" height="3" fill="#C87941" opacity="0.4"/>
+  </svg>
+  <div class="sec-opener-content">
+    <div class="sec-num" style="color:rgba(245,236,220,0.6);">Sección IV</div>
+    <div class="sec-name" style="color:#E09060;">Crisis y Esplendor</div>
+    <div class="sec-dates" style="color:rgba(245,236,220,0.7);">Siglos XV – XVIII</div>
+    <div class="sec-rule" style="background:var(--s4);"></div>
+    <div class="sec-desc" style="color:rgba(245,236,220,0.82);">La guerra civil que arruinó el siglo de oro, Colón en el Saló del Tinell, los segadors y sus hoces, el asedio de 1714 y la fábrica de indianes que salvó el orgullo de una ciudad a la que le habían quitado todo menos el ingenio.</div>
+  </div>
+</section>
+<div class="section-block"><article class="etapa s4-accent s4" id="eta23">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 23</div>
+    <h2 class="eta-title">La Guerra Civil Catalana</h2>
+    <div class="eta-date">1462 – 1472</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>El siglo XV fue el de la gran fractura. La <em>Biga</em> —oligarquía de grandes mercaderes— y la <em>Busca</em> —artesanos y pequeños comerciantes— se disputaban el control del Consell. El detonante político fue el arresto por Juan II de Aragón del popular Príncipe de Viana, símbolo de libertad para la ciudad. Cuando el Príncipe murió repentinamente, Barcelona estalló y declaró a Juan II «enemigo público».</p><p>La guerra duró diez años. Barcelona ofreció la corona a tres candidatos extranjeros con tal de no rendirse. La ciudad aguantó gracias a sus murallas pero murió de hambre y agotamiento. En 1472, Juan II firmó una clemencia inusual para un vencedor: perdonó a la ciudad y respetó el Consell de Cent y la Generalitat.</p><p>Pero Barcelona salió arruinada. El comercio había migrado a Valencia. Fernando de Aragón se casaría con Isabel de Castilla. Barcelona pasó a formar parte de una monarquía hispánica centrada en el Atlántico. El siglo de oro había terminado.</p>
+    <div class="highlight"><span class="highlight-label">El duelo del vencedor</span>Juan II lloró, según las crónicas, al ver el estado de abandono de los palacios góticos que antes eran el orgullo de Europa. El esplendor del siglo XIV era un recuerdo cubierto de hollín de cañón.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s4-accent s4" id="eta24">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 24</div>
+    <h2 class="eta-title">Colón en Barcelona</h2>
+    <div class="eta-date">Abril de 1493</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#C8794144;color:#1a0e06;">«Barcelona recibió al hombre que cambiaba el eje del mundo, y fue excluida del mundo que él había abierto.»</div>
+    <p>En abril de 1493, Cristóbal Colón cruzó la Península para rendir cuentas ante los Reyes Católicos en el Palau Reial Major de Barcelona. La vieja capital mediterránea, aún lamiendo las heridas de la guerra civil, recibía la noticia de que el futuro ya no estaba en el <em>Mare Nostrum</em> sino en el Atlántico.</p><p>El encuentro tuvo lugar en el <em>Saló del Tinell</em>. Los reyes se levantaron de sus tronos para recibir a Colón, honor casi inaudito para alguien sin sangre real. El desfile por las calles fue memorable: seis indígenas taínos con pinturas corporales y plumas, papagayos que gritaban en lenguas desconocidas, pepitas de oro.</p><p>Los seis indígenas fueron bautizados en la Catedral. Fue el primer acto oficial de evangelización del Nuevo Mundo en suelo europeo, ocurrido en el corazón del Barrio Gótico. Y aquí se fraguó también la tragedia mercantil: el comercio con las Indias sería monopolio de Castilla. Los mercaderes barceloneses quedaron excluidos de las rutas americanas durante siglos.</p>
+    <div class="highlight"><span class="highlight-label">El atentado olvidado</span>En diciembre de 1492, el campesino Joan de Canyamars apuñaló al rey Fernando en las escaleras de la Plaza del Rey. El rey sobrevivió por milímetros. Si Fernando hubiera muerto, la gestión del recibimiento de Colón habría sido completamente diferente.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s4-accent s4" id="eta25">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 25</div>
+    <h2 class="eta-title">La Amenaza del Mediterráneo</h2>
+    <div class="eta-date">Siglo XVI</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Mientras España se expandía por América, Barcelona vivía una paradoja amarga: era sede de una corte poderosa, pero sus ciudadanos tenían miedo de mirar al mar. Barbarroja y los piratas berberiscos capturaban pescadores en la Barceloneta para venderlos en Argel o Túnez. Las campanas de Santa María del Mar estaban siempre listas para tañer a rebato.</p><p>Carlos V convirtió Barcelona en base de la gran <em>Jornada de Túnez</em> (1535): las Atarazanas rugieron de nuevo, se construyeron galeras imperiales y la ciudad se llenó de tercios. Por un momento, Barcelona volvió a sentirse capital militar del Mediterráneo.</p><p>Pero la vieja muralla medieval no servía contra el cañón. Entre 1527 y 1550 se construyeron los <em>Baluartes</em>: estructuras bajas, anchas, rellenas de tierra, diseñadas para absorber los proyectiles de hierro. La nueva muralla costera cerró definitivamente Barcelona al mar. La ciudad que había abierto su frente litoral al mundo se convirtió en una fortaleza vigilada por sus propios muros.</p>
+    <div class="highlight"><span class="highlight-label">La ciudad de los vigías</span>Se puso de moda construir torres de defensa en las masías del llano. Si un campesino veía una columna de humo, corría a encerrarse con su familia. Barcelona se convirtió en una ciudad que miraba al mar con miedo, no con ambición.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s4-accent s4" id="eta26">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 26</div>
+    <h2 class="eta-title">El Corpus de Sangre</h2>
+    <div class="eta-date">1640</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#C8794144;color:#1a0e06;">«Los segadors entraron con hoces y cambiaron la historia. De su derrota nació el himno que los siglos no han podido silenciar.»</div>
+    <p class="dropcap">El Conde-Duque de Olivares quería que todos los reinos de la monarquía contribuyeran por igual a las guerras europeas. La Generalitat se negó: las <em>Constitucions</em> lo prohibían. Para presionar, estacionó los Tercios en Cataluña, donde los soldados abusaban de la población y consumían sus recursos. La tensión era insostenible.</p><p>El 7 de junio de 1640, día de Corpus, cientos de <em>segadors</em> que habían entrado en Barcelona para la cosecha llegaron armados con sus hoces. Una pelea con un alguacil encendió la mecha. El grito fue «¡Viva la tierra!». El virrey Conde de Santa Coloma intentó huir por las rocas de la playa de Montjuïc; fue alcanzado y asesinado. Barcelona había cruzado el punto de no retorno.</p><p>Pau Claris proclamó primero la República Catalana y luego el vasallaje al rey de Francia. En enero de 1641, los barceloneses y las tropas francesas derrotaron al ejército castellano en Montjuïc. Pero doce años después, agotada y hambrienta, Barcelona se rindió. El Rosellón y la Cerdaña quedaron en manos de Francia para siempre.</p>
+    <div class="highlight"><span class="highlight-label">El himno que perduró</span>De esta guerra nació Els Segadors, que siglos después sería el himno nacional de Cataluña. Su letra original era un relato crudo de la lucha por la libertad municipal. Una revolución fracasada que dejó una melodía inmortal.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s4-accent s4" id="eta27">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 27</div>
+    <h2 class="eta-title">La Caída de 1714</h2>
+    <div class="eta-date">1713 – 1714</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#C8794144;color:#1a0e06;">«Si nos quitan el poder político, conquistaremos el poder económico.»</div>
+    <p>El 11 de septiembre de 1714 es el «año cero» de la Barcelona moderna. La Guerra de Sucesión enfrentó al borbón Felipe V —heredero del absolutismo de Luis XIV— contra el Archiduque Carlos de Austria. Barcelona eligió el bando austriaco por pragmatismo: temía que el modelo francés anulara sus leyes y su autonomía.</p><p>El asedio duró 14 meses. El Duque de Berwick, con 40.000 soldados, rodeó la ciudad. Cayeron más de 30.000 bombas. Había apenas 6.000 defensores, dirigidos por Rafael Casanova —un abogado, no un soldado— y el general Antoni de Villarroel. A las 4:30 del 11 de septiembre, las tropas borbónicas asaltaron por las brechas de los baluartes. Los barceloneses lucharon casa por casa. Al anochecer, la ciudad capituló para evitar la masacre total.</p><p>Felipe V abolió el Consell de Cent y la Generalitat —500 años de autogobierno de un plumazo— y ordenó construir la Ciutadella demoliendo 1.200 casas del barrio de la Ribera. Los propios barceloneses tuvieron que derrumbar sus hogares para construir la fortaleza que los vigilaría.</p>
+    <div class="highlight"><span class="highlight-label">El motor secreto</span>El trauma de 1714 se convirtió en motor económico: si no podían tener poder político, tendrían poder comercial. Los mercaderes que sobrevivieron invirtieron en las primeras fábricas de indianes. El desastre de 1714 fue el origen de la Revolución Industrial catalana.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s4-accent s4" id="eta28">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 28</div>
+    <h2 class="eta-title">El Siglo XVIII: La Fábrica de España</h2>
+    <div class="eta-date">1714 – 1800</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>El siglo XVIII en Barcelona fue de una paradoja fecunda. Tras el trauma de 1714, la ciudad tomó una decisión colectiva silenciosa: cambiar las leyes por los libros de contabilidad. Si no podían legislar, formarían a los mejores técnicos de Europa.</p><p>El ingeniero Cermeño diseñó en 1753 la <strong>Barceloneta</strong>: el primer barrio de trazado neoclásico de España. Nacía simultáneamente la industria de las <em>indianes</em> —tejidos de algodón estampados—. En 1784 ya había más de 80 fábricas y 2.000 telares. Aquí nació la burguesía catalana moderna: artesanos que habían ahorrado lo suficiente para comprar máquinas.</p><p>En 1778, Carlos III promulgó el Decreto de Libre Comercio: Barcelona pudo por fin enviar sus barcos directamente a Cuba, Puerto Rico y México. Los barcos salían con vino e indianes y volvían con azúcar, cacao y algodón. Barcelona terminó el siglo siendo la ciudad más rica y poblada de España, pero «encorsetada» por sus propias murallas.</p>
+    <div class="highlight"><span class="highlight-label">La Junta de Comerç</span>El Consell de Cent había sido abolido; los barceloneses crearon la Junta de Comerç como institución disfrazada. Oficialmente era una asociación de fomento comercial; en la práctica fue un gobierno en la sombra que fundó escuelas de náutica, dibujo, química y taquigrafía.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article></div>
+
+<!-- ═══════════════════════════════════ SECCIÓN V ═══════════════════════════════════ -->
+<section class="sec-opener" id="s5-opener" style="background:var(--s5bg);">
+  <svg class="sec-opener-svg" viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="i5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#030E0C"/><stop offset="100%" stop-color="#081A16"/></linearGradient></defs>
+    <rect width="820" height="520" fill="url(#i5)"/>
+    <g fill="#1A4F4A" opacity="0.42">
+      <rect x="72" y="180" width="38" height="340"/><rect x="67" y="174" width="48" height="16" rx="2"/>
+      <rect x="158" y="215" width="30" height="305"/><rect x="154" y="209" width="38" height="13" rx="2"/>
+      <rect x="548" y="195" width="32" height="325"/><rect x="544" y="189" width="40" height="13" rx="2"/>
+      <rect x="630" y="228" width="27" height="292"/><rect x="627" y="223" width="33" height="12" rx="2"/>
+      <rect x="700" y="162" width="42" height="358"/><rect x="695" y="156" width="52" height="17" rx="2"/>
+    </g>
+    <g fill="#3DAA8A" opacity="0.07">
+      <ellipse cx="91" cy="158" rx="22" ry="30"/><ellipse cx="105" cy="126" rx="28" ry="35"/>
+      <ellipse cx="173" cy="193" rx="20" ry="28"/><ellipse cx="564" cy="172" rx="22" ry="30"/>
+      <ellipse cx="643" cy="206" rx="19" ry="26"/><ellipse cx="721" cy="140" rx="24" ry="32"/>
+    </g>
+    <g transform="translate(410,440)" fill="#0D2A26" opacity="0.78">
+      <rect x="-88" y="-88" width="176" height="88"/>
+      <path d="M-88,-88 L-76,-185 L-70,-218 L-64,-252 L-61,-282 L-57,-304 L-53,-282 L-50,-252 L-46,-218 L-40,-148 L-40,-88 Z"/>
+      <path d="M-55,-88 L-46,-183 L-43,-216 L-38,-250 L-34,-282 L-30,-304 L-27,-282 L-23,-250 L-20,-216 L-14,-148 L-14,-88 Z"/>
+      <path d="M-14,-88 L-10,-183 L-5,-272 L0,-334 L5,-272 L10,-183 L14,-148 L14,-88 Z"/>
+      <path d="M14,-88 L20,-183 L23,-216 L27,-250 L31,-282 L34,-304 L37,-282 L41,-250 L44,-216 L48,-148 L48,-88 Z"/>
+      <path d="M40,-88 L46,-185 L50,-218 L54,-252 L57,-282 L61,-304 L64,-282 L68,-252 L72,-218 L78,-148 L78,-88 Z"/>
+    </g>
+    <path d="M210,516 Q410,330 610,516" stroke="#3DAA8A" stroke-width="2.2" fill="none" opacity="0.18"/>
+    <rect x="0" y="0" width="820" height="3" fill="#3DAA8A" opacity="0.4"/>
+    <rect x="0" y="517" width="820" height="3" fill="#3DAA8A" opacity="0.4"/>
+  </svg>
+  <div class="sec-opener-content">
+    <div class="sec-num" style="color:rgba(224,244,238,0.6);">Sección V</div>
+    <div class="sec-name" style="color:#60CBA8;">Revolución e Industria</div>
+    <div class="sec-dates" style="color:rgba(224,244,238,0.7);">1808 – 1929</div>
+    <div class="sec-rule" style="background:var(--s5);"></div>
+    <div class="sec-desc" style="color:rgba(224,244,238,0.82);">Napoleón, el derribo de las murallas, el Plan Cerdà, Gaudí y la Sagrada Família, la Rosa de Fuego del anarquismo y la Exposición de 1929: el siglo en que Barcelona decidió ser la ciudad más moderna, más bella y más peligrosa de Europa.</div>
+  </div>
+</section>
+<div class="section-block"><article class="etapa s5-accent s5" id="eta29">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 29</div>
+    <h2 class="eta-title">Napoleón en Barcelona</h2>
+    <div class="eta-date">1808 – 1814</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Napoleón no envió un ejército a sitiar Barcelona: envió a sus tropas como «aliadas» de paso hacia Portugal. El 13 de febrero de 1808, entraron pacíficamente. Días después, durante un supuesto desfile, giraron y ocuparon la Ciudadela y el Castillo de Montjuïc. Sin disparar un tiro, los franceses controlaban los dos puntos que dominaban la ciudad entera. Barcelona había sido secuestrada desde dentro.</p><p>La resistencia fue clandestina. La Conspiración de la Ascensión (1809) fue descubierta; sus líderes ejecutados en la Ciudadela. Lo más insólito vino después: Napoleón quiso annexionar Cataluña directamente a Francia. Barcelona se convirtió en capital del <em>Département de Montserrat</em>; el francés fue lengua oficial junto al catalán.</p><p>La paradoja fue que los franceses trajeron ideas ilustradas: eliminaron la Inquisición y modernizaron el alcantarillado. Pero para el barcelonés de a pie, un ilustrado que te roba el pan sigue siendo un ladrón. Barcelona fue una de las últimas ciudades en ser abandonada: hasta mayo de 1814, el general Habert se negó a marchar.</p>
+    <div class="highlight"><span class="highlight-label">El legado del encierro</span>La guerra demostró que la muralla romana y la Ciudadela borbónica ya no solo eran inútiles militarmente; eran cárceles que impedían el crecimiento de una ciudad cuyo motor de vapor ya estaba encendido.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s5-accent s5" id="eta30">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 30</div>
+    <h2 class="eta-title">¡Abajo las Murallas!</h2>
+    <div class="eta-date">1854</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#3DAA8A44;color:#1a0e06;">«El derribo no fue obra de obreros contratados. Fue un acto de justicia poética protagonizado por una ciudad entera.»</div>
+    <p class="dropcap">Barcelona era en 1854 una olla a presión. 150.000 personas hacinadas en el espacio donde en la Edad Media vivían 30.000. La esperanza de vida de un obrero era de apenas 23 años. Las fábricas de vapor llenaban de hollín el aire que respiraban los niños. Y la muralla, que un día fue protección, era ahora una sentencia de muerte colectiva.</p><p>En 1841, el médico Pere Felip Monlau había escrito el panfleto «¡Abajo las murallas!», el manifiesto que puso voz al sentimiento de un pueblo. Trece años después, aprovechando el Bienio Progresista, el gobierno central cedió. El 7 de agosto de 1854 llegó el telegrama de autorización. La alegría fue comparable a la victoria en una guerra.</p><p>El derribo fue una fiesta popular: burgueses con chistera y obreros con alpargatas tomaron juntos picos y palas para destruir físicamente el muro que les había impedido crecer durante siglos. Cuando cayó, se reveló un espacio inmenso y vacío: el Llano de Barcelona. Aquí apareció Ildefons Cerdà con su cuadrícula infinita de chaflanes a 45 grados.</p>
+    <div class="highlight"><span class="highlight-label">El Plan Cerdà</span>El gobierno central impuso el plan de Cerdà por encima del Ayuntamiento. Los barceloneses de la época lo encontraron aburrido y demasiado grande. Hoy es el ADN urbano de la ciudad y el mejor sistema de planificación urbana del siglo XIX.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s5-accent s5" id="eta31">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 31</div>
+    <h2 class="eta-title">El Modernismo</h2>
+    <div class="eta-date">c. 1888 – 1910</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#3DAA8A44;color:#1a0e06;">«En 1900 un barcelonés podía vivir en casa modernista, sentarse en silla de Gaudí y llevar a su mujer joyas de Masriera. El arte lo cubría todo.»</div>
+    <p>A finales del siglo XIX, la burguesía textil nadaba en dinero y el Eixample era un inmenso tablero en blanco. Era el escenario perfecto para el Modernisme: mucho más que «casas con curvas», fue el grito de una nación que quería ser moderna, europea y diferente. El edificio era la tarjeta de visita del propietario: cuanta más decoración y más hierro forjado, más poderoso eras.</p><p>Tres arquitectos compitieron como los «tres tenores» de la época: <strong>Gaudí</strong> (Sagrada Família, Casa Batlló), <strong>Domènech i Montaner</strong> (Palau de la Música, Hospital de Sant Pau) y <strong>Puig i Cadafalch</strong> (Casa de les Punxes, Casa Amatller). En el Paseo de Gracia, entre las calles Aragón y Consell de Cent, construyeron tres edificios uno al lado del otro para tres familias rivales: la «Manzana de la Discordia».</p><p>El Modernisme fue total: invadió sillas, joyas, carteles, baldosas y pomos de puertas. La Exposición Universal de 1888 fue el debut ante el mundo. El antiguo recinto de la odiada Ciutadella se convirtió en parque de la modernidad, coronado por el Arco de Triunfo de ladrillo rojo.</p>
+    <div class="highlight"><span class="highlight-label">El Palau de la Música</span>Domènech i Montaner construyó en las estrechas calles de la Ribera un auditorio de cristal y mosaico, el primer edificio del mundo con estructura de acero que permitía paredes de puro vidrio.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s5-accent s5" id="eta32">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 32</div>
+    <h2 class="eta-title">La Sagrada Família</h2>
+    <div class="eta-date">1882 – Presente</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#3DAA8A44;color:#1a0e06;">«La obra del hombre no debe superar nunca a la obra de Dios.» — Antoni Gaudí</div>
+    <p>En 1882, el promotor Bocabella quiso un templo expiatorio financiado solo por limosnas. El primer arquitecto dimitió tras discutir sobre el coste de los materiales. Eligieron a un joven de 31 años con «ideas raras»: Antoni Gaudí. Aceptó con una condición: cambiaría todo el plan.</p><p>Gaudí sabía que no vería terminada la obra. Construyó en vertical: primero la Fachada del Nacimiento, para que la gente viera algo acabado y siguiera donando. Sus columnas se ramifican como árboles y reparten el peso sin contrafuertes. Utilizó geometría reglada —hiperboloides, paraboloides— y el arco catenario, que la física demuestra como la forma más eficiente para soportar carga.</p><p>En 1936, un grupo de exaltados quemó los planos y rompió las maquetas de yeso. Los discípulos de Gaudí reconstruyeron su intención matemáticamente, deduciendo las formas a partir de la lógica geométrica. Hoy, con robots CNC e impresión 3D, el «Lego gigante» de piedra llega desde canteras de Galicia y Cantabria. La torre de Jesús medirá 172,5 metros: un metro menos que Montjuïc, porque Gaudí decidió que la obra del hombre no debe superar a la de Dios.</p>
+    <div class="highlight"><span class="highlight-label">La paradoja del templo</span>Orwell, Picasso y buena parte de la intelectualidad lo llamaron «monstruosidad» y «pastel de piedra». Hoy es el símbolo de la ciudad. Nada resume mejor a Barcelona: incomprendida en su momento, admirada por la historia.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s5-accent s5" id="eta33">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 33</div>
+    <h2 class="eta-title">La Rosa de Fuego</h2>
+    <div class="eta-date">1893 – 1923</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Friedrich Engels bautizó a Barcelona como «la Rosa de Fuego» asombrado por la combatividad de sus obreros. Bajo las fachadas de mármol del Modernismo latía el corazón del anarquismo europeo: una ciudad donde la elegancia de Paseo de Gracia convivía con el olor a pólvora de las bombas Orsini.</p><p>El 7 de noviembre de 1893, el anarquista Santiago Salvador lanzó dos bombas en el Gran Teatro del Liceu durante Guillermo Tell. Atacó directamente al corazón del ocio burgués. La represión brutal —el «Proceso de Montjuïc»— solo generó más bombas. En 1909, la Semana Trágica estalló cuando el gobierno enviaba reservistas obreros a Melilla: más de 80 iglesias y conventos ardieron. El pedagogo Francesc Ferrer i Guàrdia fue fusilado; su muerte causó protestas en todo el mundo.</p><p>Los años 1917-1923 fueron los del <em>Pistolerismo</em>: la patronal financiaba sicarios para asesinar líderes sindicales de la CNT, que respondía con atentados. La «Ley de Fugas» permitía disparar por la espalda a detenidos que «intentaban escapar». Barcelona era simultáneamente la ciudad más bella y la más peligrosa de Europa.</p>
+    <div class="highlight"><span class="highlight-label">La huelga de la Canadiense (1919)</span>La huelga de la compañía eléctrica canadiense logró la jornada de 8 horas por primera vez en España. Una victoria histórica que hizo inevitable el golpe de Primo de Rivera en 1923.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s5-accent s5" id="eta34">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 34</div>
+    <h2 class="eta-title">La Exposición de 1929</h2>
+    <div class="eta-date">1929</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#3DAA8A44;color:#1a0e06;">«Menos es más.» — Mies van der Rohe, en el pabellón más influyente de la historia de Barcelona.</div>
+    <p>Si la demolición de las murallas en 1854 fue el «parto» de la ciudad moderna, la Exposición Internacional de 1929 fue su puesta de largo. Barcelona decidió dejar de ser una ciudad industrial gris para convertirse en una metrópolis monumental.</p><p>La montaña de Montjuïc —antes cantera y prisión— se urbanizó con el eje monumental desde la Plaza España hasta el Palacio Nacional (hoy MNAC). Carles Buïgas creó la Fuente Mágica: luz y agua sincronizadas, ciencia ficción en 1929. La Plaza de Cataluña se convirtió en el centro geográfico de la ciudad. Se inauguró el metro. Barcelona entraba definitivamente en el siglo XX.</p><p>El pabellón más extraordinario no fue el más espectacular. El <strong>Pabellón de Barcelona</strong> de Ludwig Mies van der Rohe —sin adornos, solo vidrio, acero y mármol— introdujo el «menos es más» que cambiaría la arquitectura del siglo XX. Fue desmontado tras la feria; reconstruido en los años 80, sigue siendo el edificio más influyente que ha tenido Barcelona.</p>
+    <div class="highlight"><span class="highlight-label">Las barracas del progreso</span>Miles de obreros inmigrantes construyeron el esplendor de la Exposición. Como no había vivienda para todos, nacieron los barrios de chabolas en las faldas de Montjuïc. El lujo de 1929 se construyó sobre la precariedad de quienes ponían los ladrillos.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article></div>
+
+<!-- ═══════════════════════════════════ SECCIÓN VI ═══════════════════════════════════ -->
+<section class="sec-opener" id="s6-opener" style="background:var(--s6bg);">
+  <svg class="sec-opener-svg" viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="c6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#03050E"/><stop offset="100%" stop-color="#060D1C"/></linearGradient></defs>
+    <rect width="820" height="520" fill="url(#c6)"/>
+    <g stroke="#4A6FD4" stroke-width="0.4" opacity="0.1">
+      <line x1="0" y1="52" x2="820" y2="52"/><line x1="0" y1="104" x2="820" y2="104"/>
+      <line x1="0" y1="156" x2="820" y2="156"/><line x1="0" y1="208" x2="820" y2="208"/>
+      <line x1="0" y1="260" x2="820" y2="260"/><line x1="0" y1="312" x2="820" y2="312"/>
+      <line x1="0" y1="364" x2="820" y2="364"/><line x1="0" y1="416" x2="820" y2="416"/>
+      <line x1="0" y1="468" x2="820" y2="468"/>
+      <line x1="82" y1="0" x2="82" y2="520"/><line x1="164" y1="0" x2="164" y2="520"/>
+      <line x1="246" y1="0" x2="246" y2="520"/><line x1="328" y1="0" x2="328" y2="520"/>
+      <line x1="410" y1="0" x2="410" y2="520"/><line x1="492" y1="0" x2="492" y2="520"/>
+      <line x1="574" y1="0" x2="574" y2="520"/><line x1="656" y1="0" x2="656" y2="520"/>
+      <line x1="738" y1="0" x2="738" y2="520"/>
+    </g>
+    <g fill="#0D1F40" opacity="0.88">
+      <path d="M392,500 Q396,415 400,355 Q405,285 410,260 Q415,285 420,355 Q424,415 428,500 Z"/>
+      <ellipse cx="410" cy="260" rx="14" ry="20"/>
+      <rect x="308" y="340" width="33" height="160"/><rect x="303" y="338" width="43" height="10"/>
+      <rect x="186" y="315" width="10" height="185"/><circle cx="191" cy="304" r="20" fill="#0D1F40"/>
+      <rect x="182" y="292" width="18" height="17"/>
+    </g>
+    <g fill="none" stroke="#D4AF37" opacity="0.28">
+      <circle cx="502" cy="430" r="24"/><circle cx="540" cy="430" r="24"/>
+      <circle cx="578" cy="430" r="24"/><circle cx="521" cy="454" r="24"/><circle cx="559" cy="454" r="24"/>
+    </g>
+    <g transform="translate(186,430)">
+      <rect x="-5" y="0" width="10" height="44" fill="#4A6FD4" opacity="0.38" rx="3"/>
+      <path d="M0,-9 Q-14,-29 -5,-48 Q0,-33 5,-48 Q14,-29 0,-9 Z" fill="#D4AF37" opacity="0.45"/>
+    </g>
+    <g fill="#4A6FD4" opacity="0.48">
+      <circle cx="125" cy="130" r="3.5"/><circle cx="262" cy="182" r="3.5"/>
+      <circle cx="536" cy="108" r="3.5"/><circle cx="688" cy="162" r="3.5"/><circle cx="774" cy="86" r="3.5"/>
+    </g>
+    <g stroke="#4A6FD4" stroke-width="0.6" opacity="0.1">
+      <line x1="125" y1="130" x2="262" y2="182"/><line x1="262" y1="182" x2="410" y2="155"/>
+      <line x1="410" y1="155" x2="536" y2="108"/><line x1="536" y1="108" x2="688" y2="162"/>
+      <line x1="688" y1="162" x2="774" y2="86"/>
+    </g>
+    <rect x="0" y="0" width="820" height="3" fill="#4A6FD4" opacity="0.4"/>
+    <rect x="0" y="517" width="820" height="3" fill="#4A6FD4" opacity="0.4"/>
+  </svg>
+  <div class="sec-opener-content">
+    <div class="sec-num" style="color:rgba(232,238,248,0.6);">Sección VI</div>
+    <div class="sec-name" style="color:#7A9FE8;">El Siglo XX y la Ciudad Global</div>
+    <div class="sec-dates" style="color:rgba(232,238,248,0.7);">1931 – 1992</div>
+    <div class="sec-rule" style="background:var(--s6);"></div>
+    <div class="sec-desc" style="color:rgba(232,238,248,0.82);">La euforia republicana, la revolución de julio, los bombardeos italianos, la Retirada, los años del hambre, la huelga de tranvías, la Transición y el grito de Lausana de 1986 que devolvió a Barcelona el lugar en el mundo que siempre le había pertenecido.</div>
+  </div>
+</section>
+<div class="section-block"><article class="etapa s6-accent s6" id="eta35">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 35</div>
+    <h2 class="eta-title">La Segunda República</h2>
+    <div class="eta-date">1931 – 1936</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p class="dropcap">El 14 de abril de 1931, Lluís Companys salió al balcón del Ayuntamiento y proclamó la República en Barcelona antes incluso de que lo hiciera Madrid. Francesc Macià fue un paso más lejos: proclamó la «República Catalana como estado integrante de la Federación Ibérica». Se negoció en horas: Macià renunció a la «República Catalana» a cambio de la restauración de la Generalitat, abolida en 1714.</p><p>Los arquitectos del GATCPAC, con Josep Lluís Sert y Le Corbusier, rediseñaron la ciudad. La Casa Bloc fue el primer bloque de vivienda obrera con luz, ventilación cruzada y espacios comunes. El Dispensario Antituberculoso fue un edificio que era en sí mismo una herramienta médica. Por primera vez en siglos, el catalán volvió a la administración y la universidad.</p><p>Pero la euforia tenía grietas: el 6 de octubre de 1934, Companys proclamó el «Estado Catalán» tras la entrada de la derecha en el gobierno de Madrid. El ejército cañoneó la Generalitat; el gobierno catalán fue a la cárcel. Fue el ensayo general de lo que vendría en 1936.</p>
+    <div class="highlight"><span class="highlight-label">La ciudad ilustrada</span>Barcelona se convirtió en un faro de modernidad mediterránea: escuelas laicas y luminosas, sufragio femenino, catalán en la administración. La ciudad quería ser europea y justa.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s6-accent s6" id="eta36">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 36</div>
+    <h2 class="eta-title">La Revolución de Julio de 1936</h2>
+    <div class="eta-date">19 de julio, 1936</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A6FD444;color:#1a0e06;">«Era la primera vez que estaba en una ciudad donde la clase trabajadora tenía el mando.» — George Orwell, diciembre de 1936.</div>
+    <p>El 19 de julio de 1936 es el día más frenético de la historia de Barcelona. A las cinco de la madrugada, las tropas sublevadas salieron de sus cuarteles. Se encontraron con algo inesperado: miles de obreros armados que habían pasado la noche levantando barricadas. El general Goded llegó en hidroavión creyendo que la ciudad ya era suya. Terminó rodeado en la Capitanía General. Su rendición por radio fue el golpe de gracia.</p><p>Lo que siguió fue único en el mundo: las empresas fueron colectivizadas por los propios trabajadores. Los tranvías, las fábricas, el Hotel Ritz —rebautizado «Hotel Gastronómico nº1»— funcionaban sin patronos. George Orwell llegó en diciembre: «Era la primera vez que estaba en una ciudad donde la clase trabajadora tenía el mando».</p><p>Companys llamó a los líderes anarquistas al palacio y les ofreció la ciudad. La decisión de la CNT-FAI fue sorprendente: no tomar el poder total, sino crear un Comité de doble poder con la Generalitat. La revolución más pura del siglo XX duró menos de un año.</p>
+    <div class="highlight"><span class="highlight-label">Las sombras</span>En el caos inicial, grupos incontrolados ejecutaron a sacerdotes y personas de derechas. La Generalitat salvó a miles enviándolos al extranjero, pero durante los primeros meses la ley la marcaba la pistola.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s6-accent s6" id="eta37">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 37</div>
+    <h2 class="eta-title">Los Hechos de Mayo de 1937</h2>
+    <div class="eta-date">Mayo, 1937</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>El 3 de mayo de 1937, el jefe de policía de la Generalitat —vinculado al PSUC, comunistas pro-soviéticos— llegó con tres camiones a tomar la Telefónica, controlada por la CNT. Los anarquistas respondieron con ametralladoras. En horas, Barcelona volvió a llenarse de barricadas. Esta vez los enemigos eran antiguos compañeros de trinchera.</p><p>Orwell estaba allí, en el tejado del Teatro Poliorama, enfrente de sus «aliados» comunistas que le disparaban desde el otro lado de las Ramblas. Describió el absurdo: se saludaban de un lado a otro de la calle y luego intentaban matarse. Tras cinco días y unos 500 muertos, los líderes de la CNT llamaron por radio: «Hermanos, deponed las armas».</p><p>En las sombras operaban los servicios secretos soviéticos (NKVD). El líder del POUM, Andreu Nin, fue detenido, torturado y asesinado. En las paredes de Barcelona apareció la pintada: «¿Dónde está Nin?». Los Hechos de Mayo fueron el certificado de defunción de la revolución.</p>
+    <div class="highlight"><span class="highlight-label">Stalin en Barcelona</span>El gobierno central aprovechó el caos para quitarle a la Generalitat las competencias de Orden Público. La unidad antifascista se rompió para siempre. La película Tierra y Libertad de Ken Loach es la mejor crónica cinematográfica de este momento.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s6-accent s6" id="eta38">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 38</div>
+    <h2 class="eta-title">Los Bombardeos de 1938</h2>
+    <div class="eta-date">Marzo, 1938</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A6FD444;color:#1a0e06;">«Al entrar en el Refugi 307, todavía se siente el frío y el miedo de las familias que aguardaban a la luz de las velas mientras la ciudad temblaba arriba.»</div>
+    <p>Los días 16, 17 y 18 de marzo de 1938, la aviación fascista italiana convirtió Barcelona en el laboratorio del horror. Fue la primera vez en la historia que se utilizó el bombardeo de saturación contra una gran metrópolis con objetivo puramente psicológico: aniquilar la voluntad de resistencia de la población civil.</p><p>La táctica del «martilleo» era científicamente cruel: pequeños grupos de aviones cada tres horas, sin pausa. Cuando los equipos de rescate salían a sacar heridos de los escombros, llegaba la siguiente oleada. El 17 de marzo, una bomba cayó sobre un camión cargado de trilita en la Gran Via. La explosión destruyó los edificios colindantes. Cerca de 1.000 muertos y 2.000 heridos en 41 horas.</p><p>La respuesta de la ciudad fue literal y subterránea: los barceloneses excavaron con sus propias manos más de 1.400 refugios antiaéreos. El Refugi 307 en Poble-sec y el de la Plaça del Diamant en Gràcia son hoy museos donde todavía se siente ese frío y ese miedo.</p>
+    <div class="highlight"><span class="highlight-label">La indiferencia del mundo</span>Las democracias europeas mantuvieron la «No Intervención» ante una matanza más mortífera que Guernica. Franco autorizó los bombardeos italianos. La ciudad resistió diez meses más, pero el espíritu de la «Rosa de Fuego» estaba muy mermado.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s6-accent s6" id="eta39">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 39</div>
+    <h2 class="eta-title">La Retirada</h2>
+    <div class="eta-date">Enero – Febrero, 1939</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>El 26 de enero de 1939, las tropas franquistas entraron por la Diagonal y Vallvidrera. No encontraron resistencia. Una marea humana de 470.000 personas avanzaba por los caminos hacia Francia. Era la mayor diáspora de la historia de España.</p><p>No se iban solo soldados. Se iba la Barcelona que hemos analizado desde 1931. El presidente Companys cruzó la frontera con un puñado de tierra catalana; sería capturado por la Gestapo y fusilado en el Castillo de Montjuïc. El poeta Antonio Machado salió en ambulancia hacia Colliure, donde moriría semanas después. Su muerte simbolizó el fin de la cultura republicana.</p><p>En Francia, la «Liberté, Égalité, Fraternité» se convirtió en campos de concentración en las playas de Argelès-sur-Mer: barceloneses del Born y del Eixample, durmiendo en arena fría, cercados por alambre de espino. Con la Retirada, Barcelona perdió a su clase dirigente, sus artistas, sus científicos y sus líderes obreros.</p>
+    <div class="highlight"><span class="highlight-label">El expolio de la memoria</span>Las instituciones republicanas enviaron a Suiza en camiones las obras del Prado refugiadas en Barcelona. En los patios de ministerios y sindicatos se quemaron toneladas de documentos para proteger los nombres de los militantes.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s6-accent s6" id="eta40">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 40</div>
+    <h2 class="eta-title">Los Años del Hambre</h2>
+    <div class="eta-date">1939 – 1952</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    
+    <p>Desde 1939 hasta 1952, la vida de un barcelonés no la marcaba el reloj, sino la cartilla de racionamiento. Pan negro y terroso, aceite rancio, café de cebada. Reaparecieron el raquitismo y el tifus. En el Campo de la Bota —donde hoy está el Fòrum— fueron fusiladas unas 1.700 personas entre 1939 y 1952.</p><p>El <em>estraperlo</em> fue la única vía de supervivencia. Los barceloneses tomaban los trenes de cercanías hacia el campo para intercambiar joyas y sábanas por huevos y patatas. Al volver, la Guardia Civil confiscaba los alimentos si no se pagaba el «soborno». En el Somorrostro, al pie de los palacios de la Exposición de 1929, miles de personas vivían en cuevas de latón.</p><p>Frente al silencio y la miseria, el Barça se convirtió en el único espacio donde la gente podía gritar y sentirse comunidad sin ser detenida. En los sótanos de casas particulares nacían las «cenas clandestinas» donde se leía poesía en catalán y se discutía de democracia en voz muy baja.</p>
+    <div class="highlight"><span class="highlight-label">Nada</span>Carmen Laforet ganó el primer Premio Nadal en 1944 con Nada: una novela que retrata esa Barcelona estancada, sucia y hambrienta con una crudeza que el franquismo no supo cómo censurar. La literatura como refugio y como resistencia.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s6-accent s6" id="eta41">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 41</div>
+    <h2 class="eta-title">La Huelga de Tranvías</h2>
+    <div class="eta-date">1951</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A6FD444;color:#1a0e06;">«Una ciudad entera caminó bajo la lluvia. No por heroísmo, sino porque ya no podía más.»</div>
+    <p>La Huelga de Tranvías de 1951 fue el momento en que Barcelona, tras doce años de silencio absoluto, descubrió que si se unía, el régimen podía temblar. No fue una huelga de trabajadores: fue un boicot masivo de toda la ciudadanía.</p><p>El detonante fue una subida de 20 céntimos en el billete. El agravio real: en Madrid el transporte seguía siendo más barato. Empezaron a circular pasquines anónimos: «A partir del 1 de marzo, nadie sube al tranvía». El 1 de marzo llovió a cántaros. Lejos de desanimar, la lluvia reforzó la épica: miles de personas empapadas caminaban en silencio por las avenidas ante la mirada atónita de los «Grises». Los policías llegaban a empujar a la gente hacia los vagones; en cuanto bajaban, el ciudadano salía por la otra puerta.</p><p>El boicot duró dos semanas. Franco destituyó al Gobernador Civil y al Alcalde y anuló la subida. Primera vez que una protesta popular obligaba al dictador a rectificar una medida económica. El miedo había cambiado de bando.</p>
+    <div class="highlight"><span class="highlight-label">El trasfondo</span>Los 20 céntimos fueron solo la excusa. La protesta era contra el hambre, la corrupción y la falta de libertades. Fue el ensayo general de la resistencia antifranquista de los años 60 y 70.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article>
+<article class="etapa s6-accent s6" id="eta42">
+  <div class="eta-meta">
+    <div class="eta-num">Etapa 42</div>
+    <h2 class="eta-title">Del Franquismo a las Olimpiadas</h2>
+    <div class="eta-date">1960 – 1992</div>
+  </div>
+  <div class="eta-rule"></div>
+  <div class="eta-body">
+    <div class="pull-q" style="border-color:#4A6FD444;color:#1a0e06;">«À la ville de... BARCELONA!» — Juan Antonio Samaranch, Lausana, 17 de octubre de 1986.</div>
+    <p>Los años 60 fueron la época del SEAT 600 y del cemento rápido. Medio millón de personas llegaron del sur de España en busca de trabajo. Nacieron los grandes polígonos de viviendas en la periferia sin escuelas ni transporte. La respuesta fueron las Asociaciones de Vecinos: si el Ayuntamiento no ponía semáforos, cortaban la calle.</p><p>El 2 de marzo de 1974, Salvador Puig Antich fue ejecutado en la Cárcel Modelo mediante el garrote vil. Cuando Franco murió el 20 de noviembre de 1975, el champán se agotó en todas las bodegas de la ciudad. El 11 de septiembre de 1977, más de un millón de personas llenaron el Paseo de Gracia reclamando libertad, amnistía y estatuto de autonomía. La Generalitat fue restaurada antes de que se aprobara la Constitución de 1978.</p><p>El 17 de octubre de 1986, en Lausana, Juan Antonio Samaranch anunció: «À la ville de... <strong>BARCELONA</strong>». La ciudad estalló en una fiesta que duró días. Los Juegos Olímpicos de 1992 no solo fueron un evento deportivo: fueron la excusa perfecta para hacer en seis años lo que habría tardado 50. Se enterraron las vías del tren que separaban la ciudad del mar, nacieron las Rondas y la Vila Olímpica. Barcelona abrió al mundo su cara mediterránea.</p>
+    <div class="highlight"><span class="highlight-label">El Modelo Barcelona</span>Urbanistas de todo el mundo estudiaron cómo Barcelona usó un gran evento deportivo no para construir elefantes blancos sino para transformar la estructura de la ciudad en beneficio de sus ciudadanos. La sombra: el precio de la vivienda se disparó y comenzó la gentrificación.</div>
+  </div>
+  <div class="eta-separator">· · ·</div>
+</article></div>
+
+<!-- ═══════════════════════════════════ EPÍLOGO ═══════════════════════════════════ -->
+<section class="epilogue" id="epilogue">
+  <svg class="epi-svg" viewBox="0 0 820 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="eg" cx="50%" cy="55%" r="42%">
+        <stop offset="0%" stop-color="#C4922A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+    <rect width="820" height="600" fill="#04030A"/>
+    <rect width="820" height="600" fill="url(#eg)"/>
+    <g fill="white" opacity="0.38">
+      <circle cx="82" cy="105" r="1.2"/><circle cx="210" cy="62" r="1.6"/><circle cx="420" cy="42" r="1.2"/>
+      <circle cx="620" cy="84" r="1.6"/><circle cx="748" cy="52" r="1.2"/><circle cx="325" cy="158" r="1.2"/>
+      <circle cx="685" cy="188" r="1.6"/><circle cx="148" cy="210" r="1.2"/>
+    </g>
+    <g transform="translate(410,300)" fill="none">
+      <circle cx="0" cy="0" r="296" stroke="#C4922A" stroke-width="0.5" opacity="0.08"/>
+      <circle cx="0" cy="0" r="236" stroke="#C4922A" stroke-width="0.6" opacity="0.1"/>
+      <circle cx="0" cy="0" r="172" stroke="#C4922A" stroke-width="0.8" opacity="0.13"/>
+      <circle cx="0" cy="0" r="110" stroke="#C4922A" stroke-width="1" opacity="0.17"/>
+      <circle cx="0" cy="0" r="55" stroke="#C4922A" stroke-width="1.4" opacity="0.22"/>
+    </g>
+  </svg>
+  <div class="epi-content">
+    <div class="epi-title">Epílogo</div>
+    <div class="epi-rule"></div>
+    <div class="epi-body">
+      <p>Después de este viaje por veintidós siglos de historia, una certeza queda en pie: Barcelona no es una ciudad que haya <em>tenido</em> historia. Es una ciudad que <em>es</em> historia.</p>
+      <p>Ha vivido atrapada —entre murallas de piedra, de hierro, de asfalto— y siempre ha encontrado la forma de romperlas. Ha sido humillada en 1714 y respondió con la Revolución Industrial. Ha ardido en 985 y respondió con el botín de Córdoba. Ha sido bombardeada, vaciada y silenciada. Y siempre ha vuelto.</p>
+    </div>
+    <div class="epi-lessons">
+      <div class="epi-lesson">I · Barcelona solo avanza cuando se atreve a destruir lo que la asfixia</div>
+      <div class="epi-lesson">II · La estética ha sido siempre aquí una herramienta política</div>
+      <div class="epi-lesson">III · El espíritu rebelde precede a cualquier bandera</div>
+      <div class="epi-lesson">IV · El éxito más brillante lleva en sí la semilla de la siguiente crisis</div>
+      <div class="epi-lesson">V · El futuro siempre ha estado al doblar el chaflán</div>
+    </div>
+    <div class="epi-final">
+      «Barcelona es una ciudad que se inventa a sí misma<br>cada cincuenta años.»
+    </div>
+    <div class="epi-author">Manuel Vázquez Montalbán</div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>Barcelona · Una Historia de Veintidós Siglos &nbsp;·&nbsp; c. 237 a.C. – Siglo XXI d.C.</p>
+</footer>
+
+</div><!-- /main -->
+
+<button id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Inicio</button>
+
+<script>
+// Nav
+function toggleNav(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeNav(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  closeNav();
+}
+function toggleSec(navId, sectionId){
+  const el = document.getElementById(navId);
+  el.classList.toggle('visible');
+  document.getElementById(sectionId)?.scrollIntoView({behavior:'smooth'});
+  closeNav();
+}
+// Back to top
+window.addEventListener('scroll',()=>{
+  document.getElementById('backtop').classList.toggle('vis', window.scrollY > 400);
+});
+// Close nav on link click
+document.querySelectorAll('.nav-etapa').forEach(a=>{
+  a.addEventListener('click', closeNav);
+});
+</script>
+</body>
+</html>
